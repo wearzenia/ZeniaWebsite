@@ -173,6 +173,9 @@
     }
   }
 
+  /* Keep the footer copyright year current */
+  document.querySelectorAll(".zn-year").forEach(function (y) { y.textContent = new Date().getFullYear(); });
+
   function notify(msg) {
     var n = document.getElementById("notify");
     if (!n) { alert(msg); return; }

@@ -4,17 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Zenia® — Where Comfort Begins. Premium Indian loungewear brand crafting nightwear, nighties, kaftans, coord sets & night suits for every woman. Soft fabrics. Thoughtful design. Find us at your nearest retail store.">
-  <meta name="keywords"
-    content="Zenia loungewear, nightwear India, women nightsuit, kaftan India, premium nightwear, comfortable sleepwear, coord sets, nighty India, buy nightwear retail store">
-  <meta property="og:title" content="Zenia® — Where Comfort Begins">
-  <meta property="og:description"
-    content="Premium Indian loungewear for every woman. Nighties, kaftans, coord sets & night suits crafted for comfort. Find Zenia at your nearest store.">
+  <meta name="description" content="Contact Zenia® — retailers wanting to stock Zenia nightwear, distributors, and customers. Message us on WhatsApp or send an enquiry and we'll get back to you within 1–2 business days.">
+  <link rel="canonical" href="https://wearzenia.com/contact.html">
+  <link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/contact.html">
+  <link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/contact-hi.html">
+  <link rel="alternate" hreflang="x-default" href="https://wearzenia.com/contact.html">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#C0392B">
+  <meta property="og:site_name" content="Zenia">
+  <meta property="og:title" content="Contact Zenia® | Stock Zenia Nightwear in Your Store — Enquiries & WhatsApp">
+  <meta property="og:description" content="Contact Zenia® — retailers wanting to stock Zenia nightwear, distributors, and customers. Message us on WhatsApp or send an enquiry and we'll get back to you within 1–2 business days.">
   <meta property="og:type" content="website">
-  <title style="padding-top:72px;">Zenia® | Where Comfort Begins — Premium Women's Loungewear & Nightwear India</title>
+  <meta property="og:url" content="https://wearzenia.com/contact.html">
+  <meta property="og:image" content="https://wearzenia.com/Assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Contact Zenia® | Stock Zenia Nightwear in Your Store — Enquiries & WhatsApp</title>
   <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ClothingStore","name":"Zenia","description":"Premium Indian loungewear brand specialising in nightwear, kaftans, coord sets, night suits and nighties for women.","url":"https://www.zenia.in","slogan":"Where Comfort Begins","brand":{"@type":"Brand","name":"Zenia","slogan":"Where Comfort Begins"},"productType":["Nightwear","Loungewear","Kaftans","Coord Sets","Night Suits","Nighties"],"areaServed":"IN","contactPoint":{"@type":"ContactPoint","contactType":"Customer Service","availableLanguage":["English","Hindi"]}}
+{"@context": "https://schema.org", "@type": "Organization", "name": "Zenia", "alternateName": "Zenia Nightwear", "url": "https://wearzenia.com/", "logo": "https://wearzenia.com/Assets/ZeniaLogoTransparent.webp", "slogan": "Where Comfort Begins", "description": "Premium Indian loungewear brand specialising in nightwear, kaftans, coord sets, night suits and nighties for women.", "email": "zenianightwear@gmail.com", "sameAs": ["https://www.instagram.com/wearzenia", "https://www.facebook.com/share/19DwS74MEy/"], "areaServed": "IN", "contactPoint": {"@type": "ContactPoint", "contactType": "Customer Service", "email": "zenianightwear@gmail.com", "availableLanguage": ["English", "Hindi"]}}
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
@@ -327,7 +336,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 Zenia<span class="footer-reg">®</span>. All rights reserved. | <em style="font-style:italic;">Where
+        <p>© <span class="zn-year">2026</span> Zenia<span class="footer-reg">®</span>. All rights reserved. | <em style="font-style:italic;">Where
             Comfort Begins...</em></p>
         <p><a href="index.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="index.html">Terms</a></p>
       </div>
@@ -408,7 +417,7 @@
       document.querySelectorAll('.hero-dot')[cs].classList.add('active');
       clearInterval(st); st = setInterval(() => goToSlide(cs + 1), 4500);
     }
-    st = setInterval(() => goToSlide(cs + 1), 4500);
+    if (document.getElementById('slide-0')) st = setInterval(() => goToSlide(cs + 1), 4500);
 
     // TESTIMONIALS
     let ct = 0; const tt = 4;
@@ -489,12 +498,8 @@ window.initLanguage = function() {
   const isHindiPage = window.location.pathname.includes('-hi.html');
 
   if (!lang) {
-    const modal = document.getElementById('lang-modal');
-    if(modal) {
-        modal.style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-    }
-  } else {
+        // No popup on first visit: visitors switch language with the EN/HI toggle in the menu
+      } else {
     if (lang === 'hi' && !isHindiPage) {
       const target = window.location.pathname.includes('contact') ? 'contact-hi.html' : 'index-hi.html';
       window.location.href = target;
@@ -529,7 +534,7 @@ window.initLanguage();
 // Navbar scroll logic
 window.closeMenu = function() {
   const links = document.getElementById('nav-links');
-  if(links) links.classList.remove('active');
+  if(links) links.classList.remove('open');
 }
 
 window.scrollToSection = function(id) {
