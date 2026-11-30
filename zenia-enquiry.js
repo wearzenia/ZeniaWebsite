@@ -24,7 +24,9 @@
         waLabel: "WhatsApp पर बात करें",
         askWa: "WhatsApp पर पूछें",
         barText: "थोक ऑर्डर, स्टॉकिस्ट या अन्य पूछताछ?",
+        barShort: "अन्य पूछताछ?",
         barCta: "संपर्क फ़ॉर्म भरें",
+        barCtaShort: "संपर्क फ़ॉर्म",
         close: "बंद करें",
         qeLabel: "जल्दी पूछें",
         qeTitle: "कोई सवाल? <em>हमसे पूछें।</em>",
@@ -47,7 +49,9 @@
         waLabel: "Chat with us on WhatsApp",
         askWa: "Ask on WhatsApp",
         barText: "Bulk orders, stocking Zenia or other enquiries?",
+        barShort: "Bulk orders or other enquiries?",
         barCta: "Fill the contact form",
+        barCtaShort: "Contact form",
         close: "Close",
         qeLabel: "Quick enquiry",
         qeTitle: "Have a question? <em>Just ask.</em>",
@@ -103,8 +107,8 @@
     var barHref = isContact ? "#contactForm" : contactPage + "#contactForm";
     var bar = el(
       '<div class="zn-bar" role="region" aria-label="' + T.barCta + '">' +
-        '<p class="zn-bar-text">' + T.barText + "</p>" +
-        '<a class="zn-bar-cta" href="' + barHref + '">' + T.barCta + " →</a>" +
+        '<p class="zn-bar-text"><span class="zn-long">' + T.barText + '</span><span class="zn-short">' + T.barShort + "</span></p>" +
+        '<a class="zn-bar-cta" href="' + barHref + '"><span class="zn-long">' + T.barCta + '</span><span class="zn-short">' + T.barCtaShort + "</span> →</a>" +
         '<button class="zn-bar-close" type="button" aria-label="' + T.close + '">×</button>' +
       "</div>"
     );

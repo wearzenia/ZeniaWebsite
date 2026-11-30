@@ -140,18 +140,22 @@ body.zn-has-bar .back-top { bottom: 152px !important; }
   .zn-qe-inner { grid-template-columns: 1fr; gap: 28px; }
 }
 
+.zn-short { display: none; }
+
 @media (max-width: 600px) {
+  .zn-long { display: none; }
+  .zn-short { display: inline; }
   .zn-bar {
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px 44px 12px 16px;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 44px 10px 16px;
     font-size: 13px;
-    text-align: center;
   }
-  .zn-bar-cta { padding: 8px 14px; font-size: 11px; }
-  body.zn-has-bar { padding-bottom: 92px; }
-  body.zn-has-bar .zn-wa-fab { bottom: 108px; }
-  body.zn-has-bar .back-top { bottom: 176px !important; right: 24px !important; }
+  .zn-bar-cta { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; }
+  .zn-bar-close { right: 6px; }
+  body.zn-has-bar { padding-bottom: 56px; }
+  body.zn-has-bar .zn-wa-fab { bottom: 72px; }
+  .back-top { display: none !important; }
   .zn-wa-fab { right: 16px; width: 52px; height: 52px; }
   .zn-qe-form { grid-template-columns: 1fr; }
 }
