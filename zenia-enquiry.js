@@ -39,6 +39,7 @@
         send: "भेजें →",
         or: "या",
         waNow: "अभी WhatsApp करें",
+        privacy: 'भेजकर आप हमारी <a href="privacy.html">गोपनीयता नीति</a> से सहमत होते हैं।',
         thanks: "धन्यवाद! हम जल्द ही आपसे संपर्क करेंगे।",
         fail: "कुछ गलत हो गया। कृपया WhatsApp पर संदेश भेजें।",
         sending: "भेज रहे हैं…",
@@ -64,6 +65,7 @@
         send: "Send →",
         or: "or",
         waNow: "WhatsApp us now",
+        privacy: 'By sending, you agree to our <a href="privacy.html">Privacy Policy</a>.',
         thanks: "Thank you! We'll get in touch with you soon.",
         fail: "Something went wrong. Please message us on WhatsApp instead.",
         sending: "Sending…",
@@ -149,6 +151,7 @@
           "</select>" +
           '<button type="submit" class="zn-qe-send">' + T.send + "</button>" +
           '<p class="zn-qe-or">' + T.or + ' <a target="_blank" rel="noopener" href="' + waLink(T.waGeneral) + '">' + T.waNow + "</a></p>" +
+          '<p class="zn-privacy">' + T.privacy + "</p>" +
         "</form>" +
       "</div></div></section>";
 

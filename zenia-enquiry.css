@@ -133,6 +133,8 @@ body.zn-has-bar .back-top { bottom: 152px !important; }
 .zn-qe-send:hover { background: var(--red-deep, #922B21); }
 .zn-qe-send:disabled { opacity: 0.6; cursor: wait; }
 .zn-qe-or { grid-column: 1 / -1; text-align: center; font-size: 14px; color: var(--charcoal-mid, #5C4A44); margin: 4px 0 0; }
+.zn-privacy { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--stone, #9E8B84); margin: 0; }
+.zn-privacy a { color: inherit; }
 .zn-qe-or a { color: #128C4A; font-weight: 500; }
 
 @media (max-width: 900px) {
