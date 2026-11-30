@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Rozha+One&family=Hind:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./main.css" />
+  <link rel="stylesheet" href="./zenia-enquiry.css" />
+  <script src="./zenia-enquiry.js" defer></script>
 <link rel="icon" type="image/png" href="./favicon.png">
   </head>
 <body>
@@ -97,19 +99,19 @@
     </div>
 
     <div class="form-group">
-      <label>अंतिम नाम</label>
-      <input type="text" name="last_name" placeholder="Sharma" required>
+      <label>अंतिम नाम (वैकल्पिक)</label>
+      <input type="text" name="last_name" placeholder="Sharma">
     </div>
   </div>
 
   <div class="form-group">
-    <label>ईमेल पता</label>
-    <input type="email" name="email" placeholder="priya@example.com" required>
+    <label>फ़ोन / WhatsApp</label>
+    <input type="tel" name="phone" placeholder="+91 98765 43210" inputmode="tel" autocomplete="tel" required>
   </div>
 
   <div class="form-group">
-    <label>फ़ोन (वैकल्पिक)</label>
-    <input type="tel" name="phone" placeholder="+91 98765 43210">
+    <label>ईमेल (वैकल्पिक)</label>
+    <input type="email" name="email" placeholder="priya@example.com">
   </div>
 
   <div class="form-group">
