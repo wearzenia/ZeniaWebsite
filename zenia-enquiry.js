@@ -186,6 +186,7 @@
     else if (a.classList.contains("zn-wa-ask")) track("whatsapp_product_button");
     else if (a.href && a.href.indexOf("wa.me") !== -1) track("whatsapp_other_link");
     else if (a.classList.contains("zn-bar-cta")) track("sticky_bar_contact_click");
+    else if (a.href && a.href.indexOf("g.page") !== -1) track("google_review_click");
   });
   var cf = document.getElementById("contactForm");
   if (cf) cf.addEventListener("submit", function () { if (cf.checkValidity()) track("contact_form_submit"); });
