@@ -164,7 +164,7 @@
       btn.disabled = true;
       btn.textContent = T.sending;
       fetch(SHEET_URL, { method: "POST", body: JSON.stringify(data) })
-        .then(function () { notify(T.thanks); qf.reset(); })
+        .then(function () { notify(T.thanks); qf.reset(); track("quick_enquiry_submit"); })
         .catch(function () { notify(T.fail); })
         .then(function () { btn.disabled = false; btn.textContent = T.send; });
     });
@@ -176,6 +176,19 @@
       }, { threshold: 0.1 }).observe(slot.querySelector(".animate-in"));
     }
   }
+
+  /* Count enquiry actions in Microsoft Clarity (Dashboard → Smart events / filters) */
+  function track(name) { try { if (window.clarity) window.clarity("event", name); } catch (e) {} }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    if (a.classList.contains("zn-wa-fab")) track("whatsapp_floating_button");
+    else if (a.classList.contains("zn-wa-ask")) track("whatsapp_product_button");
+    else if (a.href && a.href.indexOf("wa.me") !== -1) track("whatsapp_other_link");
+    else if (a.classList.contains("zn-bar-cta")) track("sticky_bar_contact_click");
+  });
+  var cf = document.getElementById("contactForm");
+  if (cf) cf.addEventListener("submit", function () { if (cf.checkValidity()) track("contact_form_submit"); });
 
   /* Keep the footer copyright year current */
   document.querySelectorAll(".zn-year").forEach(function (y) { y.textContent = new Date().getFullYear(); });
