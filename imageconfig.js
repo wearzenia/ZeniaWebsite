@@ -1,24 +1,24 @@
 window.ZENIA = {
 
   navbarLogo:
-    "./Assets/ZeniaTransparentText.png",
+    "./Assets/ZeniaTransparentText.webp",
 
   philosophyLogo:
-    "./Assets/ZeniaLogoTransparent.png",
+    "./Assets/ZeniaLogoTransparent.webp",
 
   hero: {
 
     nighties:
-      "./Assets/hero/nighty.png",
+      "./Assets/hero/nighty.webp",
 
     kaftans:
-      "./Assets/hero/kaftan.png",
+      "./Assets/hero/kaftan.webp",
 
     coords:
-      "./Assets/hero/coordset.png",
+      "./Assets/hero/coordset.webp",
 
     nightsuits:
-      "./Assets/hero/nightsuit.png"
+      "./Assets/hero/nightsuit.webp"
 
   }
 

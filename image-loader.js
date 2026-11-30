@@ -172,6 +172,14 @@ document
 
       img.src = src;
 
+      // Describe the photo for Google Images and screen readers
+      const name = card.closest(".product-card")?.querySelector(".product-name")?.textContent.trim() || "Zenia loungewear";
+      img.alt = "Zenia " + name + " for women" + (index ? " – style " + (index + 1) : "");
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.width = 896;
+      img.height = 1200;
+
       slideshow.prepend(img);
 
     });
