@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+
+<head>
+  {{HEAD}}
+  <style>
+    :root { --red:#C0392B; --red-deep:#922B21; --blush:#FDF0EE; --cream:#FBF7F3; --char:#231D1B; --char2:#2E2724; --mid:#5C4A44; --stone:#9E8B84; --gold:#C9A96E; --wa:#128C4A; --border:rgba(192,57,43,.14); --rule:rgba(44,37,34,.14); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--cream); color:var(--char); font-family:'DM Sans',sans-serif; font-size:16px; line-height:1.7; }
+    img { display:block; max-width:100%; height:auto; }
+    a { color:var(--red); }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 20px; }
+    .label { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--red); font-weight:500; display:flex; align-items:center; gap:10px; }
+    .label::before { content:''; width:28px; height:1px; background:currentColor; }
+    .label.gold { color:var(--gold); }
+    h2 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(32px,4.2vw,48px); line-height:1.12; margin:12px 0 14px; }
+    h2 em { color:var(--red); }
+    h3 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:23px; line-height:1.2; }
+    p { color:var(--mid); }
+    p + p { margin-top:12px; }
+    section.block { padding:80px 0 0; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 24px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; font-weight:500; border-radius:2px; }
+    .btn svg { width:18px; height:18px; }
+    .btn-wa { background:var(--wa); color:#fff; }
+    .btn-ghost { border:1px solid rgba(255,255,255,.45); color:#fff; }
+
+    /* Header (from A) */
+    header { position:sticky; top:0; z-index:900; background:rgba(254,252,250,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); }
+    header .wrap { height:64px; display:flex; align-items:center; justify-content:space-between; }
+    header .logo img { height:120px; width:auto; margin:-28px 0; }
+    header nav a { font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; color:var(--mid); margin-left:18px; }
+    header nav a.lang { color:var(--red); border:1px solid var(--border); padding:5px 10px; border-radius:2px; }
+
+    /* Hero (mood from C, layout from A) */
+    .hero { background:var(--char); color:#fff; }
+    .hero .wrap { display:grid; grid-template-columns:1.05fr 1fr; gap:56px; align-items:center; padding-top:48px; padding-bottom:56px; }
+    .hero-img { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:2px; }
+    .hero-img img { width:100%; height:100%; object-fit:cover; }
+    .hero-img::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
+    .crumbs { font-size:12px; color:rgba(255,255,255,.55); margin-bottom:18px; }
+    .crumbs a { color:rgba(255,255,255,.75); text-decoration:none; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:300; font-size:clamp(44px,6vw,76px); line-height:1.02; margin:14px 0 18px; }
+    .hero h1 em { color:var(--gold); display:block; }
+    .hero .lead { color:rgba(255,255,255,.82); }
+    .price { margin:24px 0 16px; padding:14px 18px; border:1px solid rgba(255,255,255,.14); border-left:3px solid var(--gold); }
+    .price small { display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+    .price strong { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:400; color:#fff; }
+    .price span { color:rgba(255,255,255,.75); }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .tag { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,169,110,.35); padding:5px 10px; border-radius:2px; }
+    .ctas { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+
+    /* Facts strip (from C) */
+    .facts { display:grid; grid-template-columns:repeat(4,1fr); background:#fff; border-bottom:1px solid var(--rule); }
+    .facts div { padding:24px 20px; border-left:1px solid var(--rule); }
+    .facts div:first-child { border-left:none; }
+    .facts b { display:block; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:28px; line-height:1.1; color:var(--red); }
+    .facts span { font-size:13px; color:var(--mid); }
+
+    /* Intro story (from C) */
+    .story { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .story img { aspect-ratio:4/5; object-fit:cover; width:100%; }
+
+    /* Gallery (from A) */
+    .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px; }
+    .gallery figure { margin:0; }
+    .gallery img { aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:3px; }
+    .gallery figcaption { font-size:13px; color:var(--mid); margin-top:6px; }
+
+    /* Fabric guide */
+    .fabrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:28px; }
+    .fabrics div { background:#fff; border:1px solid var(--border); padding:22px 18px; }
+    .fabrics h3 { font-size:21px; }
+    .fabrics p { font-size:14px; margin-top:6px; }
+    .fabrics b { display:block; margin-top:10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--red); font-weight:500; }
+
+    /* Where to buy (A cards on dark C band) */
+    .buy { background:var(--char); color:#fff; padding:72px 0; margin-top:80px; }
+    .buy h2 { color:#fff; }
+    .buy h2 b { color:var(--gold); font-weight:400; }
+    .buy .intro { color:rgba(255,255,255,.65); max-width:640px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; list-style:none; }
+    .steps li { background:var(--char2); border:1px solid rgba(255,255,255,.08); padding:24px 20px; }
+    .steps .n { font-family:'Cormorant Garamond',serif; color:var(--gold); font-size:36px; line-height:1; }
+    .steps h3 { color:#fff; margin:8px 0 6px; }
+    .steps p { color:rgba(255,255,255,.65); font-size:14px; }
+
+    /* Buying guide + details */
+    .two { display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:start; }
+    .two ol { list-style:none; counter-reset:c; }
+    .two ol li { counter-increment:c; padding:18px 0 18px 50px; border-bottom:1px solid var(--rule); position:relative; }
+    .two ol li::before { content:counter(c, decimal-leading-zero); position:absolute; left:0; top:16px; font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--red); }
+    .two ol li p { font-size:15px; margin-top:4px; }
+    dl { background:#fff; border:1px solid var(--border); margin-top:20px; }
+    dl div { display:grid; grid-template-columns:120px 1fr; gap:12px; padding:13px 16px; border-top:1px solid var(--border); }
+    dl div:first-child { border-top:none; }
+    dt { font-weight:500; font-size:14px; }
+    dd { color:var(--mid); font-size:14px; }
+    .side-img { margin-top:16px; aspect-ratio:4/5; object-fit:cover; width:100%; }
+
+    /* FAQ */
+    .faq { display:grid; grid-template-columns:1fr 1.5fr; gap:56px; }
+    details { border-bottom:1px solid var(--rule); }
+    summary { list-style:none; cursor:pointer; padding:18px 34px 18px 0; font-family:'Cormorant Garamond',serif; font-size:21px; position:relative; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:'+'; position:absolute; right:4px; top:16px; color:var(--red); font-family:'DM Sans'; font-size:22px; font-weight:300; }
+    details[open] summary::after { content:'–'; }
+    details p { padding-bottom:18px; font-size:15px; }
+
+    /* Business band (from A) */
+    .biz { background:var(--red); color:#fff; padding:40px; display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:80px; }
+    .biz h2 { color:#fff; margin:0 0 6px; font-size:34px; }
+    .biz p { color:rgba(255,255,255,.85); }
+    .biz .btn { background:#fff; color:var(--red); white-space:nowrap; }
+
+    /* More collections (from C) */
+    .more .grid { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; margin-top:20px; }
+    .more a { position:relative; text-decoration:none; display:block; overflow:hidden; }
+    .more img { aspect-ratio:3/4; object-fit:cover; width:100%; transition:transform .5s; }
+    .more a:hover img { transform:scale(1.04); }
+    .more a span { position:absolute; left:0; right:0; bottom:0; padding:28px 10px 10px; color:#fff; font-family:'Cormorant Garamond',serif; font-size:18px; line-height:1.15; background:linear-gradient(transparent, rgba(0,0,0,.65)); }
+
+    /* Hindi pages: Devanagari font */
+    html[lang=hi] body { font-family:'Hind','DM Sans',sans-serif; }
+    html[lang=hi] h1, html[lang=hi] h2, html[lang=hi] h3, html[lang=hi] summary, html[lang=hi] .price strong, html[lang=hi] .facts b, html[lang=hi] .more a span { font-family:'Cormorant Garamond','Hind',serif; }
+    html[lang=hi] .label, html[lang=hi] .tag, html[lang=hi] .btn { letter-spacing:.04em; }
+    .fabrics.few { grid-template-columns:repeat(3,1fr); }
+    .two ol li h3 { font-size:21px; }
+    .gallery figcaption { line-height:1.4; }
+
+    footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
+    footer p { color:inherit; }
+    footer a { color:rgba(255,255,255,.75); text-decoration:none; }
+
+    @media (max-width:900px) {
+      .fabrics.few { grid-template-columns:1fr 1fr; }
+      .hero .wrap, .story, .two, .faq { grid-template-columns:1fr; gap:28px; }
+      .hero .wrap { padding-top:0; padding-left:0; padding-right:0; gap:0; }
+      .hero-img { aspect-ratio:4/5; border-radius:0; }
+      .hero-text { padding:28px 20px 8px; }
+      .facts { grid-template-columns:1fr 1fr; }
+      .facts div:nth-child(3) { border-left:none; }
+      .facts div:nth-child(n+3) { border-top:1px solid var(--rule); }
+      .gallery, .fabrics { grid-template-columns:1fr 1fr; }
+      .steps { grid-template-columns:1fr; }
+      .more .grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:42%; overflow-x:auto; }
+      section.block { padding-top:56px; }
+      .buy { margin-top:56px; padding:52px 0; }
+    }
+    @media (max-width:600px) {
+      header nav a.hide-sm { display:none; }
+      header nav a { margin-left:12px; }
+      .btn { flex:1 1 100%; }
+      .facts div { padding:18px 14px; }
+      .facts b { font-size:23px; }
+      .fabrics div { padding:16px 14px; }
+      dl div { grid-template-columns:1fr; gap:2px; }
+      .biz { flex-direction:column; align-items:flex-start; padding:28px 20px; margin:56px -20px 0; }
+      .biz .btn { width:100%; }
+      .story img { order:2; }
+    }
+  </style>
+</head>
+
+<body>
+  <header><div class="wrap">
+    <a class="logo" href="{{HOME}}"><img src="./Assets/ZeniaTransparentText.webp" alt="Zenia nightwear" width="300" height="300"></a>
+    <nav><a href="{{HOME}}#collections">{{NAV_COLLECTIONS}}</a><a class="hide-sm" href="{{CONTACT}}">{{NAV_CONTACT}}</a><a class="lang" href="{{SWITCH_URL}}" hreflang="{{SWITCH_LANG}}" lang="{{SWITCH_LANG}}" aria-label="{{SWITCH_LABEL}}">{{SWITCH}}</a></nav>
+  </div></header>
+
+  <main>
+    <section class="hero"><div class="wrap">
+      <div class="hero-img">{{HERO_IMG}}</div>
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{HOME}}">{{CRUMB_HOME}}</a> › <a href="{{HOME}}#collections">{{CRUMB_CAT}}</a> › {{NAME}}</nav>
+        <p class="label gold">{{LABEL_TOP}}</p>
+        <h1>{{H1A}} <em>{{H1B}}</em></h1>
+        <p class="lead">{{LEAD}}</p>
+        <div class="price"><small>{{PRICE_LABEL}}</small><strong>{{PRICE}}</strong> <span>· {{UPTO}}</span></div>
+        <div class="tags">{{TAGS}}</div>
+        <div class="ctas">
+          <a class="btn btn-wa" href="{{WA_URL}}">{{WA_ICON}}{{WA}}</a>
+          <a class="btn btn-ghost" href="#where-to-buy">{{FIND}}</a>
+        </div>
+      </div>
+    </div></section>
+
+    <div class="facts">
+      {{FACTS}}
+    </div>
+
+    <div class="wrap">
+      <section class="block story">
+        <div>
+          <p class="label">{{LABEL_STORY}}</p>
+          <h2>{{S1}} <em>{{S2}}</em></h2>
+          {{STORY}}
+        </div>
+        {{STORY_IMG}}
+      </section>
+
+      <section class="block" id="designs">
+        <p class="label">{{LABEL_DESIGNS}}</p>
+        <h2>{{G1}} <em>{{G2}}</em></h2>
+        <p>{{GALLERY_NOTE}}</p>
+        <div class="gallery">
+          {{GALLERY}}
+        </div>
+      </section>
+
+      <section class="block more">
+        <p class="label">{{LABEL_MORE}}</p>
+        <h2>{{MORE_H2}}</h2>
+        <div class="grid">
+          {{MORE}}
+        </div>
+      </section>
+
+      <section class="block" id="fabric-guide">
+        <p class="label">{{LABEL_FABRIC}}</p>
+        <h2>{{F1}} <em>{{F2}}</em></h2>
+        <p>{{FABRIC_INTRO}}</p>
+        <div class="{{FAB_CLS}}">
+          {{FABRICS}}
+        </div>
+      </section>
+    </div>
+
+    <section class="buy" id="where-to-buy"><div class="wrap">
+      <p class="label gold">{{LABEL_BUY}}</p>
+      <h2>{{BUY_H2}}</h2>
+      <p class="intro">{{BUY_INTRO}}</p>
+      <ol class="steps">
+        {{STEPS}}
+      </ol>
+    </div></section>
+
+    <div class="wrap">
+      <section class="block two">
+        <div>
+          <p class="label">{{LABEL_GUIDE}}</p>
+          <h2>{{B1}} <em>{{B2}}</em></h2>
+          <ol>
+            {{GUIDE}}
+          </ol>
+        </div>
+        <div>
+          <p class="label">{{LABEL_GLANCE}}</p>
+          <h2>{{DETAILS_H2}}</h2>
+          <dl>
+            {{DL}}
+          </dl>
+          {{SIDE_IMG}}
+        </div>
+      </section>
+
+      <section class="block faq" id="faq">
+        <div><p class="label">{{LABEL_FAQ}}</p><h2>{{FAQ_H2}}</h2><p>{{FAQ_NOTE}}</p></div>
+        <div>
+          {{FAQ}}
+        </div>
+      </section>
+
+      <section class="biz">
+        <div><h2>{{BIZ_H2}}</h2><p>{{BIZ_P}}</p></div>
+        <a class="btn" href="{{CONTACT}}#contactForm">{{BIZ_CTA}}</a>
+      </section>
+    </div>
+  </main>
+
+  <footer><p>{{FOOTER}} · <a href="./about-zenia.html">{{ABOUT}}</a> · <a href="./privacy.html">{{PRIVACY}}</a> · <a href="./terms.html">{{TERMS}}</a></p></footer>
+</body>
+
+</html>
