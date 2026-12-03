@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample B — Shop style | Zenia Nighties</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./zenia-enquiry.css">
+  <script src="./zenia-enquiry.js" defer></script>
+  <style>
+    :root { --red:#C0392B; --blush:#FDF0EE; --char:#2C2522; --mid:#5C4A44; --stone:#9E8B84; --line:#EEE6E2; --wa:#128C4A; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:#fff; color:var(--char); font-family:'DM Sans',sans-serif; font-size:15px; line-height:1.6; padding-bottom:84px; }
+    a { color:var(--red); }
+    img { display:block; max-width:100%; }
+    /* This page has its own action bar, so hide the site-wide floating button and bar */
+    .zn-wa-fab, .zn-bar { display:none !important; }
+    body.zn-has-bar { padding-bottom:84px; }
+
+    header { position:sticky; top:0; z-index:900; background:#fff; border-bottom:1px solid var(--line); }
+    header .in { max-width:1180px; margin:0 auto; height:56px; padding:0 16px; display:flex; align-items:center; gap:14px; }
+    header .back { font-size:22px; text-decoration:none; color:var(--char); }
+    header img { height:104px; width:auto; margin:-24px 0; }
+    header nav { margin-left:auto; display:flex; gap:16px; font-size:13px; font-weight:500; }
+    header nav a { color:var(--mid); text-decoration:none; }
+
+    .page { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; padding:24px 16px 0; }
+    .gal { position:relative; }
+    .slides { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .slides img { width:100%; aspect-ratio:3/4; object-fit:cover; background:#f4efec; }
+    .dots { display:none; }
+
+    .info { position:sticky; top:80px; align-self:start; }
+    .crumbs { font-size:12px; color:var(--stone); }
+    .crumbs a { color:var(--stone); text-decoration:none; }
+    h1 { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:34px; line-height:1.15; margin:6px 0 4px; }
+    .sub { color:var(--mid); }
+    .pricebox { margin:18px 0; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .pricebox .p { font-size:24px; font-weight:600; }
+    .pricebox .p span { font-size:14px; font-weight:400; color:var(--stone); }
+    .pricebox small { display:block; color:var(--stone); font-size:12px; margin-top:2px; }
+    .chips-label { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin:16px 0 8px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:13px; background:#fff; }
+    .avail { margin-top:18px; background:var(--blush); padding:14px 16px; border-radius:8px; display:flex; gap:12px; align-items:flex-start; }
+    .avail b { display:block; }
+    .avail .ic { font-size:20px; line-height:1; }
+    .actions { display:flex; gap:10px; margin-top:20px; }
+    .btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:50px; padding:0 16px; border-radius:8px; font-weight:600; font-size:14px; text-decoration:none; }
+    .btn svg { width:20px; height:20px; }
+    .btn-wa { background:var(--wa); color:#fff; }
+    .btn-out { border:1.5px solid var(--char); color:var(--char); }
+
+    .acc { margin-top:22px; border-top:1px solid var(--line); }
+    .acc details { border-bottom:1px solid var(--line); }
+    .acc summary { list-style:none; cursor:pointer; padding:16px 28px 16px 0; font-weight:600; position:relative; }
+    .acc summary::-webkit-details-marker { display:none; }
+    .acc summary::after { content:'›'; position:absolute; right:6px; top:12px; font-size:22px; transform:rotate(90deg); transition:transform .2s; }
+    .acc details[open] summary::after { transform:rotate(-90deg); }
+    .acc .body { padding:0 0 16px; color:var(--mid); }
+    .acc ol { padding-left:18px; }
+    .acc li + li { margin-top:6px; }
+    .acc dl div { display:flex; gap:12px; padding:4px 0; }
+    .acc dt { min-width:110px; color:var(--char); font-weight:500; }
+    .acc .q { font-weight:500; color:var(--char); margin-top:10px; }
+
+    .row { max-width:1180px; margin:48px auto 0; padding:0 16px; }
+    .row h2 { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:28px; margin-bottom:14px; }
+    .scroller { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 60px) / 6); gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+    .scroller a { scroll-snap-align:start; text-decoration:none; color:var(--char); font-size:14px; font-weight:500; }
+    .scroller img { aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:6px; margin-bottom:6px; background:#f4efec; }
+    .bizcard { max-width:1180px; margin:40px auto 0; padding:0 16px; }
+    .bizcard div { border:1px solid var(--line); border-radius:10px; padding:20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .bizcard b { font-size:16px; }
+    .bizcard p { color:var(--mid); font-size:14px; }
+    .bizcard a { white-space:nowrap; font-weight:600; text-decoration:none; }
+
+    footer { margin-top:48px; border-top:1px solid var(--line); text-align:center; color:var(--stone); font-size:12px; padding:24px 16px; }
+    footer a { color:var(--stone); }
+
+    /* Sticky action bar (phones) */
+    .bar { position:fixed; left:0; right:0; bottom:0; z-index:950; background:#fff; border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:none; gap:8px; box-shadow:0 -6px 20px rgba(0,0,0,.06); }
+    .bar .btn { min-height:48px; white-space:nowrap; padding:0 10px; }
+
+    @media (max-width:900px) {
+      .page { grid-template-columns:1fr; gap:0; padding:0; }
+      .slides { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:0; scrollbar-width:none; }
+      .slides::-webkit-scrollbar { display:none; }
+      .slides img { flex:0 0 100%; scroll-snap-align:center; }
+      .dots { display:flex; gap:6px; position:absolute; bottom:12px; left:50%; transform:translateX(-50%); }
+      .dots i { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.6); }
+      .dots i.on { background:#fff; width:18px; border-radius:4px; }
+      .count { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.45); color:#fff; font-size:12px; padding:2px 8px; border-radius:999px; }
+      .info { position:static; padding:16px 16px 0; }
+      .actions { display:none; }
+      .bar { display:flex; }
+      .scroller { grid-auto-columns:40%; }
+      header nav a.hide-sm { display:none; }
+      .bizcard div { flex-direction:column; align-items:flex-start; }
+    }
+    @media (min-width:901px) { .count { display:none; } }
+  </style>
+</head>
+
+<body>
+  <header><div class="in">
+    <a class="back" href="./index.html#collections" aria-label="Back">‹</a>
+    <a href="./index.html"><img src="./Assets/ZeniaTransparentText.webp" alt="Zenia"></a>
+    <nav><a class="hide-sm" href="./index.html#collections">Collections</a><a class="hide-sm" href="./contact.html">Contact</a><a href="#">हिंदी</a></nav>
+  </div></header>
+
+  <div class="page">
+    <div class="gal">
+      <div class="slides" id="slides">
+        <img src="./Assets/hero/nighty.webp" alt="Zenia nighty — design 1" width="896" height="1200">
+        <img src="./Assets/nighties/nighty1.webp" alt="Zenia nighty — design 2" width="896" height="1200" loading="lazy">
+        <img src="./Assets/nighties/nighty2.webp" alt="Zenia nighty — design 3" width="896" height="1200" loading="lazy">
+        <img src="./Assets/nighties/nighty3.webp" alt="Zenia nighty — design 4" width="896" height="1200" loading="lazy">
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <span class="count" id="count">1 / 4</span>
+    </div>
+
+    <div class="info">
+      <p class="crumbs"><a href="./index.html">Home</a> › <a href="./index.html#collections">Collections</a> › Nighties</p>
+      <h1>Zenia Nighties for Women</h1>
+      <p class="sub">Soft, breathable nighties made for Indian weather — from everyday florals to festive prints.</p>
+
+      <div class="pricebox">
+        <div class="p">₹799 <span>onwards</span></div>
+        <small>Typical MRP · most designs up to about ₹2,000</small>
+      </div>
+
+      <p class="chips-label">Fabrics</p>
+      <div class="chips"><span class="chip">Rayon</span><span class="chip">100% Cotton</span><span class="chip">Modal</span><span class="chip">Alpine</span><span class="chip">Linen Rayon</span><span class="chip">Satin</span><span class="chip">Rayon Satin</span><span class="chip">Korean Silk</span></div>
+
+      <p class="chips-label">Sizes</p>
+      <div class="chips"><span class="chip">Inclusive size range</span></div>
+
+      <div class="avail"><span class="ic">🏬</span><div><b>Available at 700+ stores across India</b>Ask for <b style="display:inline">Zenia</b> by name at your nearest nightwear or ladies' clothing store.</div></div>
+
+      <div class="actions">
+        <a class="btn btn-wa" href="https://wa.me/917718912170?text=Hi%20Zenia%2C%20I%27d%20like%20to%20know%20more%20about%20your%20nighty."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.1.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2Z"/></svg>Ask on WhatsApp</a>
+        <a class="btn btn-out" href="https://wa.me/917718912170?text=Hi%20Zenia%2C%20which%20store%20near%20me%20has%20your%20nighties%3F%20My%20city%20is%3A%20">Find a store</a>
+      </div>
+
+      <div class="acc">
+        <details open><summary>About Zenia nighties</summary><div class="body">Made for the way women in India really sleep and live at home: soft fabrics that breathe in the heat, easy fits that don't pull or cling, and prints from simple everyday florals to festive designs. New designs are added regularly.</div></details>
+        <details><summary>How to buy</summary><div class="body"><ol><li>Visit your nearest women's clothing, ethnic wear or nightwear store.</li><li>Ask for <b>Zenia</b> by name — if your design isn't there, they can order it.</li><li>Can't find it? WhatsApp us your city and we'll point you to a store.</li></ol></div></details>
+        <details><summary>Details</summary><div class="body"><dl><div><dt>Fabrics</dt><dd>Rayon, Cotton, Modal, Alpine, Linen Rayon, Satin, Rayon Satin, Korean Silk</dd></div><div><dt>Great for</dt><dd>Everyday sleep, summer nights, all-day comfort, gifting</dd></div><div><dt>Brand</dt><dd>Zenia® by Sachin Creation, Mumbai</dd></div></dl></div></details>
+        <details><summary>Questions</summary><div class="body"><p class="q">Which fabric is best for summer?</p><p>Cotton, rayon, modal and linen rayon are light and breathable.</p><p class="q">Do you take bulk or gifting orders?</p><p>Yes — bulk, corporate and wedding gifting, and export enquiries are welcome.</p><p class="q">I own a store. Can I stock Zenia?</p><p>Yes — use the <a href="./contact.html#contactForm">enquiry form</a> or WhatsApp us.</p></div></details>
+      </div>
+    </div>
+  </div>
+
+  <section class="row">
+    <h2>More from Zenia</h2>
+    <div class="scroller">
+      <a href="#"><img src="./Assets/kaftans/kaftan1.webp" alt="" loading="lazy">Kaftans</a>
+      <a href="#"><img src="./Assets/shortkaftan/shortkaftan1.webp" alt="" loading="lazy">Short Kaftans</a>
+      <a href="#"><img src="./Assets/coords/coordset1.webp" alt="" loading="lazy">Co-ord Sets</a>
+      <a href="#"><img src="./Assets/nightsuits/nightsuit1.webp" alt="" loading="lazy">Night Suits</a>
+      <a href="#"><img src="./Assets/midi/midi1.webp" alt="" loading="lazy">Midi Dresses</a>
+      <a href="#"><img src="./Assets/feedingnighty/feedingnighty1.webp" alt="" loading="lazy">Feeding Nighties</a>
+      <a href="#"><img src="./Assets/fancy/fancy1.webp" alt="" loading="lazy">Fancy Nightwear</a>
+    </div>
+  </section>
+
+  <section class="bizcard"><div><span><b>Own a store or buying in bulk?</b><p>Stock Zenia, or ask about bulk, gifting and export orders.</p></span><a href="./contact.html#contactForm">Business enquiry →</a></div></section>
+
+  <footer>© 2026 Zenia®. All rights reserved. · <a href="./about-zenia.html">About Zenia</a> · <a href="./privacy.html">Privacy</a></footer>
+
+  <div class="bar">
+    <a class="btn btn-out" href="https://wa.me/917718912170?text=Hi%20Zenia%2C%20which%20store%20near%20me%20has%20your%20nighties%3F%20My%20city%20is%3A%20">Find a store</a>
+    <a class="btn btn-wa" href="https://wa.me/917718912170?text=Hi%20Zenia%2C%20I%27d%20like%20to%20know%20more%20about%20your%20nighty."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.8-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.1.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.2Z"/></svg>Ask on WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var s = document.getElementById('slides'), dots = document.querySelectorAll('#dots i'), c = document.getElementById('count');
+      s.addEventListener('scroll', function () {
+        var i = Math.round(s.scrollLeft / s.clientWidth);
+        dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+        c.textContent = (i + 1) + ' / ' + dots.length;
+      }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>
