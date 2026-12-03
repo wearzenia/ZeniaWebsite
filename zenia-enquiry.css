@@ -161,3 +161,9 @@ body.zn-has-bar .back-top { bottom: 152px !important; }
   .zn-wa-fab { right: 16px; width: 52px; height: 52px; }
   .zn-qe-form { grid-template-columns: 1fr; }
 }
+
+/* Very small phones (320–360px): keep the card button text inside the button */
+@media (max-width: 360px) {
+  .zn-wa-ask { gap: 4px; padding: 8px 4px; font-size: 10.5px; letter-spacing: 0; white-space: normal; text-align: center; line-height: 1.25; }
+  .zn-wa-ask svg { width: 13px; height: 13px; }
+}

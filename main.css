@@ -1974,3 +1974,75 @@
       .story-logo { width: 140px; }
       .find-left, .find-right { padding: 40px 22px; }
     }
+
+    /* ===== PHONE LAYOUT (≤600px) — tighter, easier to scroll ===== */
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      nav { padding: 0 20px; }
+      .section { padding: 48px 0; }
+      .section-sm { padding: 44px 0; }
+      .collections-header { margin-bottom: 28px !important; }
+      .section-headline { font-size: clamp(30px, 8.4vw, 36px) !important; line-height: 1.15; }
+
+      /* Hero photo: show the whole card, no cropping */
+      .hero { padding-bottom: 32px; }
+      .hero-slide-panel { height: calc(min(300px, 80vw) * 4 / 3 + 8px); margin-top: 28px; }
+      .hero-slide-card { width: min(300px, 80vw); max-width: none; }
+
+      /* Fabric filter: one swipeable row instead of five rows of buttons */
+      .filter-bar {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 8px;
+        margin: 0 -20px 16px;
+        padding: 2px 20px 6px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .filter-btn { flex-shrink: 0; padding: 8px 14px; white-space: nowrap; }
+      .collections-meta { margin-bottom: 16px; font-size: 12px; }
+
+      /* Product cards: shorter description */
+      .product-desc { -webkit-line-clamp: 3; }
+
+      /* Story */
+      .story-grid { gap: 32px; }
+
+      /* "Why Zenia" pillars and fabrics: compact cards */
+      .pillar { padding: 24px 20px; }
+      .pillar-num { font-size: 30px; margin-bottom: 8px; }
+      .fabric-card { padding: 26px 20px; }
+      .fabric-num { font-size: 44px; }
+
+      /* Testimonials */
+      .testi-slide { padding: 0 4px; }
+
+      /* Where to buy */
+      .find-left, .find-right { padding: 32px 20px; }
+      .find-presence-grid { gap: 10px; margin-top: 20px; }
+      .find-presence-card { padding: 18px 10px; }
+      .find-presence-card .pres-num { font-size: 34px; }
+      .find-cta-strip { padding: 20px; margin-top: 24px; }
+
+      /* Instagram strip: keep text off the screen edges */
+      .insta-strip { padding: 44px 20px; }
+      .insta-strip .serif { font-size: 26px; line-height: 1.25; }
+      .insta-strip .sub { font-size: 10px; letter-spacing: 0.12em; line-height: 1.7; }
+
+      /* Footer: brand on top, link lists in two columns */
+      footer { padding: 48px 0 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-brand img { max-width: 150px; }
+      .footer-col li { margin-bottom: 4px; }
+      .footer-col a { display: inline-block; padding: 4px 0; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; padding-top: 24px; }
+
+      /* Contact page */
+      .contact-grid { gap: 36px; }
+      .contact-form-wrap { padding: 28px 18px; }
+      .channel { padding: 16px 18px; }
+      .faq-q { padding-top: 18px; padding-bottom: 18px; }
+    }
