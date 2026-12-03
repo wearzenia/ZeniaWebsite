@@ -215,7 +215,7 @@
 
     /* Intro story (from C) */
     .story { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
-    .story img { aspect-ratio:4/5; object-fit:cover; width:100%; }
+    .story img { aspect-ratio:3/4; object-fit:cover; object-position:top; width:100%; }
 
     /* Gallery (from A) */
     .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px; }
@@ -252,7 +252,7 @@
     dl div:first-child { border-top:none; }
     dt { font-weight:500; font-size:14px; }
     dd { color:var(--mid); font-size:14px; }
-    .side-img { margin-top:16px; aspect-ratio:4/5; object-fit:cover; width:100%; }
+    .side-img { margin-top:16px; aspect-ratio:3/4; object-fit:cover; object-position:top; width:100%; }
 
     /* FAQ */
     .faq { display:grid; grid-template-columns:1fr 1.5fr; gap:56px; }
@@ -292,7 +292,8 @@
       .fabrics.few { grid-template-columns:1fr 1fr; }
       .hero .wrap, .story, .two, .faq { grid-template-columns:1fr; gap:28px; }
       .hero .wrap { padding-top:0; padding-left:0; padding-right:0; gap:0; }
-      .hero-img { aspect-ratio:4/5; border-radius:0; }
+      .hero-img { aspect-ratio:3/4; border-radius:0; }
+      .hero-img img { object-position:top; }
       .hero-text { padding:28px 20px 8px; }
       .facts { grid-template-columns:1fr 1fr; }
       .facts div:nth-child(3) { border-left:none; }
