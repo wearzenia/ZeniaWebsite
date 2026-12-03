@@ -2057,4 +2057,6 @@ h1.hero-eyebrow { font-family: inherit; line-height: 1.4; }
   .product-more { display: flex; width: 100%; margin: auto 0 0; padding: 8px 6px; font-size: 11px; white-space: nowrap; }
   .product-more .pm-name { display: none; }
   .product-body .product-more + .zn-wa-ask { margin-top: 8px; }
+  .product-name { font-size: clamp(15px, 4.6vw, 19px); white-space: nowrap; }
+  .product-more { font-size: clamp(10px, 2.9vw, 11px); }
 }

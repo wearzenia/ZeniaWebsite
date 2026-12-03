@@ -97,8 +97,8 @@
     if (!nameEl) return;
     var name = nameEl.textContent.replace(/\s+/g, " ").trim();
     body.appendChild(
-      el('<a class="zn-wa-ask" target="_blank" rel="noopener" href="' + waLink(T.waProduct(name)) + '">' +
-        WA_ICON + "<span>" + T.askWa + "</span></a>")
+      el('<a class="zn-wa-ask" target="_blank" rel="noopener" aria-label="' + T.askWa + '" href="' + waLink(T.waProduct(name)) + '">' +
+        WA_ICON + '<span class="zn-wa-long">' + T.askWa + '</span><span class="zn-wa-short" aria-hidden="true">WhatsApp</span></a>')
     );
   });
 
