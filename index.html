@@ -59,6 +59,7 @@
     #page-loader.hidden {
       opacity: 0;
       visibility: hidden;
+      pointer-events: none;
     }
 
     .loader-content {
@@ -1011,6 +1012,7 @@ document.addEventListener('DOMContentLoaded', observeSections);
         const fabrics = card.dataset.fabrics || '';
         const show = fabric === 'all' || fabrics.includes(fabric);
         card.classList.toggle('hidden', !show);
+        if (show) { card.classList.add('visible', 'in-view'); card.classList.remove('zn-pop'); void card.offsetWidth; card.classList.add('zn-pop'); }
         if (show) visible++;
       });
       const countEl = document.getElementById('product-count');
@@ -1275,6 +1277,29 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 300);
 });
 </script>
+  <script>
+    // Hero photos: swipe (phone) or drag (mouse) to change photo
+    (function () {
+      var p = document.querySelector('.hero-slide-panel');
+      var hero = document.querySelector('.hero') || p;
+      if (!p || typeof goToSlide !== 'function') return;
+      var x0 = null, y0 = 0;
+      function overPhotos(e) {
+        var r = p.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom &&
+          !(e.target.closest && e.target.closest('a, button, input'));
+      }
+      p.style.touchAction = 'pan-y';
+      hero.addEventListener('dragstart', function (e) { if (overPhotos(e)) e.preventDefault(); });
+      hero.addEventListener('pointerdown', function (e) { if (overPhotos(e)) { x0 = e.clientX; y0 = e.clientY; } else { x0 = null; } });
+      hero.addEventListener('pointercancel', function () { x0 = null; });
+      hero.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goToSlide(cs + (dx < 0 ? 1 : -1));
+      });
+    })();
+  </script>
 </body>
 <div id="page-loader">
   <div class="loader-content">

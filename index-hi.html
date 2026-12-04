@@ -991,6 +991,7 @@ document.addEventListener('DOMContentLoaded', observeSections);
         const fabrics = card.dataset.fabrics || '';
         const show = fabric === 'all' || fabrics.includes(fabric);
         card.classList.toggle('hidden', !show);
+        if (show) { card.classList.add('visible', 'in-view'); card.classList.remove('zn-pop'); void card.offsetWidth; card.classList.add('zn-pop'); }
         if (show) visible++;
       });
       const countEl = document.getElementById('product-count');
@@ -999,6 +1000,18 @@ document.addEventListener('DOMContentLoaded', observeSections);
     }
 
     
+    // HERO SLIDESHOW
+    let cs = 0; const ts = 4; let st;
+    function goToSlide(n) {
+      document.getElementById('slide-' + cs).classList.remove('active');
+      document.querySelectorAll('.hero-dot')[cs].classList.remove('active');
+      cs = (n + ts) % ts;
+      document.getElementById('slide-' + cs).classList.add('active');
+      document.querySelectorAll('.hero-dot')[cs].classList.add('active');
+      clearInterval(st); st = setInterval(() => goToSlide(cs + 1), 4500);
+    }
+    st = setInterval(() => goToSlide(cs + 1), 4500);
+
     function changeCardSlide(event, direction) {
   event.preventDefault();
   event.stopPropagation();
@@ -1212,6 +1225,29 @@ function startCardAutoScroll() {
   <script src="./assets-manifest.js"></script>
   <script type = "module" src="./imageconfig.js"></script>
 <script type="module" src="./image-loader.js"></script>
+  <script>
+    // Hero photos: swipe (phone) or drag (mouse) to change photo
+    (function () {
+      var p = document.querySelector('.hero-slide-panel');
+      var hero = document.querySelector('.hero') || p;
+      if (!p || typeof goToSlide !== 'function') return;
+      var x0 = null, y0 = 0;
+      function overPhotos(e) {
+        var r = p.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom &&
+          !(e.target.closest && e.target.closest('a, button, input'));
+      }
+      p.style.touchAction = 'pan-y';
+      hero.addEventListener('dragstart', function (e) { if (overPhotos(e)) e.preventDefault(); });
+      hero.addEventListener('pointerdown', function (e) { if (overPhotos(e)) { x0 = e.clientX; y0 = e.clientY; } else { x0 = null; } });
+      hero.addEventListener('pointercancel', function () { x0 = null; });
+      hero.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) goToSlide(cs + (dx < 0 ? 1 : -1));
+      });
+    })();
+  </script>
 </body>
 
 </html>
