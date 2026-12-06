@@ -25,6 +25,15 @@ jobs:
         with:
           node-version: 22
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Rebuild the collection pages from the photo folders, so a photo
+      # uploaded to e.g. Assets/nightsuits/ appears on the site automatically
+      - run: pip install pillow
+      - run: python tools/build-collections.py
+
       - run: npm ci
       - run: npm run build
 

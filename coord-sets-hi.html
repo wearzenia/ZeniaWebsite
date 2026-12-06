@@ -48,17 +48,7 @@
    "image": [
     "https://wearzenia.com/Assets/coords/coordset1.webp",
     "https://wearzenia.com/Assets/coords/coordset2.webp",
-    "https://wearzenia.com/Assets/coords/coordset3.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-01.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-02.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-03.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-04.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-05.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-06.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-07.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-08.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-09.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-10.webp"
+    "https://wearzenia.com/Assets/coords/coordset3.webp"
    ],
    "isPartOf": {
     "@type": "WebSite",
@@ -218,7 +208,7 @@
     .story img { aspect-ratio:3/4; object-fit:cover; object-position:top; width:100%; }
 
     /* Gallery (from A) */
-    .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px; }
+    .gallery { display:grid; grid-template-columns:repeat(var(--cols,4),1fr); gap:12px; margin-top:24px; }
     .gallery figure { margin:0; }
     .gallery img { aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:3px; }
     .gallery figcaption { font-size:13px; color:var(--mid); margin-top:6px; }
@@ -283,6 +273,7 @@
     .fabrics.few { grid-template-columns:repeat(3,1fr); }
     .two ol li h3 { font-size:21px; }
     .gallery figcaption { line-height:1.4; }
+    .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
@@ -298,7 +289,12 @@
       .facts { grid-template-columns:1fr 1fr; }
       .facts div:nth-child(3) { border-left:none; }
       .facts div:nth-child(n+3) { border-top:1px solid var(--rule); }
-      .gallery, .fabrics { grid-template-columns:1fr 1fr; }
+      .fabrics { grid-template-columns:1fr 1fr; }
+      /* Phones: photos become a swipeable row */
+      .gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
+      .gallery::-webkit-scrollbar { display:none; }
+      .gallery figure { flex:0 0 72%; scroll-snap-align:start; }
+      .swipe-hint { display:block; }
       .steps { grid-template-columns:1fr; }
       .more .grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:42%; overflow-x:auto; }
       section.block { padding-top:56px; }
@@ -364,20 +360,12 @@
         <p class="label">डिज़ाइन</p>
         <h2>को-ऑर्ड सेट डिज़ाइन, <em>प्रिंट और पैटर्न</em></h2>
         <p>डिज़ाइन अक्सर बदलते हैं — आपकी नज़दीकी दुकान पर नए प्रिंट और रंग हो सकते हैं। नई को-ऑर्ड सेट्स सबसे पहले देखने के लिए <a href="https://www.instagram.com/wearzenia">@wearzenia</a> फ़ॉलो करें।</p>
-        <div class="gallery">
+        <div class="gallery" style="--cols:3">
+          <figure><img src="./Assets/coords/coordset1.webp" alt="शर्ट और पैंट वाला काला फूलों का को-ऑर्ड सेट" width="896" height="1200" loading="lazy"><figcaption>शर्ट और पैंट वाला काला फूलों का को-ऑर्ड सेट</figcaption></figure>
           <figure><img src="./Assets/coords/coordset2.webp" alt="गुलाबी फूलों वाला प्रिंटेड को-ऑर्ड सेट" width="896" height="1200" loading="lazy"><figcaption>गुलाबी फूलों वाला प्रिंटेड को-ऑर्ड सेट</figcaption></figure>
           <figure><img src="./Assets/coords/coordset3.webp" alt="पैंट के साथ मॉव प्रिंटेड कुर्ता-स्टाइल को-ऑर्ड सेट" width="896" height="1200" loading="lazy"><figcaption>पैंट के साथ मॉव प्रिंटेड कुर्ता-स्टाइल को-ऑर्ड सेट</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-01.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 1" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 1</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-02.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 2" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 2</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-03.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 3" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 3</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-04.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 4" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 4</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-05.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 5" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 5</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-06.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 6" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 6</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-07.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 7" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 7</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-08.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 8" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 8</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-09.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 9" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 9</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-10.webp" alt="महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 10" width="896" height="1200" loading="lazy"><figcaption>महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन 10</figcaption></figure>
         </div>
+        <p class="swipe-hint">और देखने के लिए स्वाइप करें →</p>
       </section>
 
       <section class="block more">
@@ -438,7 +426,7 @@
             <div><dt>किसके लिए बढ़िया</dt><dd>सोने के लिए, घर से काम, आराम, यात्रा, कॉलेज और कैज़ुअल पहनावा</dd></div>
             <div><dt>ब्रांड</dt><dd>Zenia® — सचिन क्रिएशन, मुंबई — 17+ साल</dd></div>
           </dl>
-          <img class="side-img" src="./Assets/coords/coordset3.webp" alt="पैंट के साथ मॉव प्रिंटेड कुर्ता-स्टाइल को-ऑर्ड सेट" width="896" height="1200" loading="lazy">
+          
         </div>
       </section>
 

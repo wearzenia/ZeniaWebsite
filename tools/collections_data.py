@@ -2,6 +2,12 @@
 Text for the collection pages, in English ("en") and Hindi ("hi").
 
 Edit the words here, then run:  python3 tools/build-collections.py
+(The website also runs it automatically on every deploy.)
+
+Photos: every image in a collection's folder (for example Assets/nightsuits/) is
+shown on that collection's page and on the home page card, so adding a photo is
+just uploading it to the right folder. JPG/PNG are converted to WebP on deploy.
+Photos listed in PHOTOS below get a written description; new ones get a general one.
 
 Links inside text: write [[slug|link text]] to link to another collection page
 (for example [[kaftans|kaftans]]). The script points it at the right language.
@@ -64,11 +70,6 @@ PHOTOS = {
     "Assets/fancy/fancy3.webp": ("Mint green floral fancy nightgown with flutter sleeves",
                                  "फ्लटर बाँहों वाला पुदीना-हरा फूलों वाला फैंसी नाइटगाउन"),
 }
-for i in range(1, 11):
-    PHOTOS[f"Assets/coords/catalogue/coord-catalogue-{i:02d}.webp"] = (
-        f"Rayon co-ord set for women — catalogue design {i}",
-        f"महिलाओं के लिए रेयॉन को-ऑर्ड सेट — कैटलॉग डिज़ाइन {i}",
-    )
 
 # ---------------------------------------------------------------------------
 # Fabrics: shared descriptions for the fabric guide
@@ -101,10 +102,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ NIGHTIES
     {
         "slug": "nighties",
+        "folder": "nighties",  # every photo in Assets/nighties/ is shown on this page
+        "extra": ["Assets/hero/nighty.webp"],
         "hero": "Assets/hero/nighty.webp",
         "story_img": "Assets/nighties/nighty2.webp",
         "side_img": "Assets/nighties/nighty3.webp",
-        "gallery": ["Assets/nighties/nighty1.webp", "Assets/nighties/nighty2.webp", "Assets/nighties/nighty3.webp", "Assets/hero/nighty.webp"],
         "fabrics": ["cotton", "rayon", "modal", "alpine", "linen-rayon", "satin", "rayon-satin", "korean-silk"],
         "price": FROM_799,
         "en": {
@@ -165,10 +167,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ KAFTANS
     {
         "slug": "kaftans",
+        "folder": "kaftans",  # every photo in Assets/kaftans/ is shown on this page
+        "extra": ["Assets/hero/kaftan.webp"],
         "hero": "Assets/hero/kaftan.webp",
         "story_img": "Assets/kaftans/kaftan2.webp",
         "side_img": "Assets/kaftans/kaftan3.webp",
-        "gallery": ["Assets/kaftans/kaftan1.webp", "Assets/hero/kaftan.webp", "Assets/kaftans/kaftan2.webp", "Assets/kaftans/kaftan3.webp"],
         "fabrics": ["satin", "rayon", "rayon-satin"],
         "price": {"en": ("₹1,299", "most designs up to about ₹2,000"), "hi": ("₹1,299", "ज़्यादातर डिज़ाइन लगभग ₹2,000 तक")},
         "en": {
@@ -227,10 +230,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ SHORT KAFTANS
     {
         "slug": "short-kaftans",
+        "folder": "shortkaftan",  # every photo in Assets/shortkaftan/ is shown on this page
+        "extra": [],
         "hero": "Assets/shortkaftan/shortkaftan1.webp",
         "story_img": "Assets/shortkaftan/shortkaftan3.webp",
         "side_img": "Assets/shortkaftan/shortkaftan2.webp",
-        "gallery": ["Assets/shortkaftan/shortkaftan1.webp", "Assets/shortkaftan/shortkaftan2.webp", "Assets/shortkaftan/shortkaftan3.webp"],
         "fabrics": ["rayon"],
         "price": FROM_799,
         "en": {
@@ -289,10 +293,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ CO-ORD SETS
     {
         "slug": "coord-sets",
+        "folder": "coords",  # every photo in Assets/coords/ is shown on this page
+        "extra": [],
         "hero": "Assets/coords/coordset1.webp",
         "story_img": "Assets/coords/coordset2.webp",
         "side_img": "Assets/coords/coordset3.webp",
-        "gallery": ["Assets/coords/coordset2.webp", "Assets/coords/coordset3.webp"] + [f"Assets/coords/catalogue/coord-catalogue-{i:02d}.webp" for i in range(1, 11)],
         "fabrics": ["rayon", "cotton"],
         "price": FROM_799,
         "en": {
@@ -351,10 +356,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ NIGHT SUITS
     {
         "slug": "night-suits",
+        "folder": "nightsuits",  # every photo in Assets/nightsuits/ is shown on this page
+        "extra": [],
         "hero": "Assets/nightsuits/nightsuit3.webp",
         "story_img": "Assets/nightsuits/nightsuit2.webp",
         "side_img": "Assets/nightsuits/nightsuit1.webp",
-        "gallery": ["Assets/nightsuits/nightsuit1.webp", "Assets/nightsuits/nightsuit2.webp", "Assets/nightsuits/nightsuit3.webp"],
         "fabrics": ["satin"],
         "price": {"en": ("₹1,199", "most designs up to about ₹2,000"), "hi": ("₹1,199", "ज़्यादातर डिज़ाइन लगभग ₹2,000 तक")},
         "en": {
@@ -413,10 +419,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ MIDI DRESSES
     {
         "slug": "midi-dresses",
+        "folder": "midi",  # every photo in Assets/midi/ is shown on this page
+        "extra": [],
         "hero": "Assets/midi/midi1.webp",
         "story_img": "Assets/midi/midi3.webp",
         "side_img": "Assets/midi/midi2.webp",
-        "gallery": ["Assets/midi/midi1.webp", "Assets/midi/midi2.webp", "Assets/midi/midi3.webp"],
         "fabrics": ["rayon"],
         "price": FROM_799,
         "en": {
@@ -475,10 +482,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ FEEDING NIGHTIES
     {
         "slug": "feeding-nighties",
+        "folder": "feedingnighty",  # every photo in Assets/feedingnighty/ is shown on this page
+        "extra": [],
         "hero": "Assets/feedingnighty/feedingnighty1.webp",
         "story_img": "Assets/feedingnighty/feedingnighty3.webp",
         "side_img": "Assets/feedingnighty/feedingnighty2.webp",
-        "gallery": ["Assets/feedingnighty/feedingnighty1.webp", "Assets/feedingnighty/feedingnighty2.webp", "Assets/feedingnighty/feedingnighty3.webp"],
         "fabrics": ["alpine"],
         "price": FROM_799,
         "en": {
@@ -537,10 +545,11 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ FANCY NIGHTWEAR
     {
         "slug": "fancy-nightwear",
+        "folder": "fancy",  # every photo in Assets/fancy/ is shown on this page
+        "extra": [],
         "hero": "Assets/fancy/fancy1.webp",
         "story_img": "Assets/fancy/fancy3.webp",
         "side_img": "Assets/fancy/fancy2.webp",
-        "gallery": ["Assets/fancy/fancy1.webp", "Assets/fancy/fancy2.webp", "Assets/fancy/fancy3.webp"],
         "fabrics": ["satin", "rayon", "rayon-satin"],
         "price": FROM_799,
         "en": {

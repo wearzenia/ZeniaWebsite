@@ -8,6 +8,7 @@ The words live in tools/collections_data.py and the look lives in
 tools/collection-template.html. Edit those, run this script, and commit the
 regenerated *.html files and sitemap.xml.
 """
+import hashlib
 import html
 import json
 import os
@@ -74,18 +75,105 @@ def fill(s, t):
     return s.replace("{short}", t["short"]).replace("{Short}", t["short"][:1].upper() + t["short"][1:])
 
 
+# ---------------------------------------------------------------------------
+# Photos: every image in a collection's folder is used, so adding a photo is
+# just uploading it. JPG/PNG uploads are converted to WebP here.
+# ---------------------------------------------------------------------------
+IMAGE_EXT = (".webp", ".jpg", ".jpeg", ".png")
+SIZES = {}
+ALTS = dict(PHOTOS)
+
+
+def safe_name(path):
+    folder, name = os.path.split(path)
+    stem = re.sub(r"[^a-z0-9]+", "-", os.path.splitext(name)[0].lower()).strip("-") or "photo"
+    return f"{folder}/{stem}.webp"
+
+
+def to_webp(path):
+    """Convert an upload (JPG/PNG, or a WebP with an awkward name) to a web-sized WebP; return its path."""
+    from PIL import Image, ImageOps
+    out = safe_name(path)
+    if out == path:
+        return path
+    if not os.path.exists(os.path.join(ROOT, out)):
+        im = ImageOps.exif_transpose(Image.open(os.path.join(ROOT, path))).convert("RGB")
+        if im.height > 1200:
+            im = im.resize((round(im.width * 1200 / im.height), 1200), Image.LANCZOS)
+        im.save(os.path.join(ROOT, out), "WEBP", quality=80, method=6)
+        print("converted", path, "->", out)
+    return out
+
+
+def size_of(path):
+    if path not in SIZES:
+        from PIL import Image
+        with Image.open(os.path.join(ROOT, path)) as im:
+            SIZES[path] = im.size
+    return SIZES[path]
+
+
+def collection_photos(c):
+    folder = f"Assets/{c['folder']}"
+    names = sorted(f for f in os.listdir(os.path.join(ROOT, folder)) if f.lower().endswith(IMAGE_EXT))
+    webps = {f"{folder}/{f}" for f in names if f.lower().endswith(".webp")}
+    files = []
+    for f in names:
+        path = f"{folder}/{f}"
+        if safe_name(path) != path:
+            path = to_webp(path)
+            if path in webps:
+                continue
+        files.append(path)
+    files = list(dict.fromkeys(c.get("extra", []) + sorted(set(files))))
+    unique, seen = [], set()
+    for path in files:  # skip exact duplicates (same photo saved twice)
+        digest = hashlib.md5(open(os.path.join(ROOT, path), "rb").read()).hexdigest()
+        if digest not in seen:
+            seen.add(digest)
+            unique.append(path)
+    return unique
+
+
+def prepare(c):
+    photos = collection_photos(c)
+    if not photos:
+        raise SystemExit(f"No photos in Assets/{c['folder']}/")
+    for i, path in enumerate(photos, 1):
+        if path not in ALTS:
+            ALTS[path] = (f"{c['en']['card']} — Zenia design {i}", f"{c['hi']['card']} — Zenia डिज़ाइन {i}")
+    if c.get("hero") not in photos:
+        c["hero"] = photos[0]
+    rest = [p for p in photos if p != c["hero"]] or photos
+    if c.get("story_img") not in rest:
+        c["story_img"] = rest[0]
+    others = [p for p in rest if p != c["story_img"]]
+    # Side photo only when there are plenty, so the page doesn't repeat itself
+    c["side_img"] = (c["side_img"] if c.get("side_img") in others else others[0]) if len(photos) >= 6 else None
+    c["gallery"] = photos
+
+
 def img(src, lang, cls="", eager=False, alt=None):
-    alt = alt if alt is not None else PHOTOS[src][0 if lang == "en" else 1]
+    alt = alt if alt is not None else ALTS[src][0 if lang == "en" else 1]
     extra = ' fetchpriority="high"' if eager else ' loading="lazy"'
     c = f' class="{cls}"' if cls else ""
-    return f'<img{c} src="./{src}" alt="{e(alt)}" width="896" height="1200"{extra}>'
+    w, h = size_of(src)
+    return f'<img{c} src="./{src}" alt="{e(alt)}" width="{w}" height="{h}"{extra}>'
 
 
-def gallery_items(c):
-    items = list(c["gallery"])
-    while len(items) < 8:  # repeat photos until the grid is full (new photos can replace these later)
-        items.append(c["gallery"][len(items) % len(c["gallery"])])
-    return items
+def manifest():
+    """assets-manifest.js: the photos the home page cards cycle through."""
+    keys = {"nighties": "nighties", "kaftans": "kaftans", "coords": "coords", "nightsuits": "nightsuits",
+            "midi": "midi", "feedingnighty": "feedingnighty", "shortkaftan": "shortkaftan", "fancy": "fancy"}
+    by_folder = {c["folder"]: c for c in COLLECTIONS}
+    lines = ["// Built by tools/build-collections.py from the photo folders. Don't edit by hand.",
+             "window.COLLECTION_IMAGES = {"]
+    for key, folder in keys.items():
+        c = by_folder[folder]
+        own = [p for p in c["gallery"] if p.startswith(f"Assets/{folder}/")] or c["gallery"]
+        lines.append(f"    {key}: {json.dumps(own)},")
+    lines.append("};")
+    return "\n".join(lines) + "\n"
 
 
 def faqs(c, lang):
@@ -142,8 +230,8 @@ def build(c, lang):
     fab_cls = "fabrics" + (" few" if len(fabric_cards) < 4 else "")
 
     gallery = "\n          ".join(
-        f"<figure>{img(p, lang)}<figcaption>{e(PHOTOS[p][0 if lang == 'en' else 1])}</figcaption></figure>"
-        for p in gallery_items(c))
+        f"<figure>{img(p, lang)}<figcaption>{e(ALTS[p][0 if lang == 'en' else 1])}</figcaption></figure>"
+        for p in c["gallery"])
 
     more = "\n          ".join(
         f'<a href="./{page_url(o["slug"], lang)}">{img(o["hero"], lang, alt="")}<span>{e(o[lang]["card"])}</span></a>'
@@ -222,7 +310,9 @@ def build(c, lang):
         "STEPS": steps,
         "LABEL_GUIDE": e(u["label_guide"]), "B1": e(b1), "B2": e(b2), "GUIDE": guide,
         "LABEL_GLANCE": e(u["label_glance"]), "DETAILS_H2": e(u["details_h2"]), "DL": dl,
-        "SIDE_IMG": img(c["side_img"], lang, cls="side-img"),
+        "SIDE_IMG": img(c["side_img"], lang, cls="side-img") if c["side_img"] else "",
+        "GALLERY_COLS": str(min(len(c["gallery"]), 4)),
+        "SWIPE": "Swipe for more" if lang == "en" else "और देखने के लिए स्वाइप करें",
         "LABEL_FAQ": e(u["label_faq"]), "FAQ_H2": e(fill(u["faq_h2"], t)), "FAQ_NOTE": u["faq_note"],
         "FAQ": faq_html,
         "BIZ_H2": e(fill(u["biz_h2"], t)), "BIZ_P": e(fill(u["biz_p"], t)), "BIZ_CTA": e(u["biz_cta"]),
@@ -267,6 +357,8 @@ def sitemap():
 
 if __name__ == "__main__":
     for c in COLLECTIONS:
+        prepare(c)
+    for c in COLLECTIONS:
         for lang in ("en", "hi"):
             p = page_url(c["slug"], lang)
             with open(os.path.join(ROOT, p), "w", encoding="utf-8", newline="\n") as f:
@@ -275,3 +367,6 @@ if __name__ == "__main__":
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write(sitemap())
     print("wrote sitemap.xml")
+    with open(os.path.join(ROOT, "assets-manifest.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(manifest())
+    print("wrote assets-manifest.js")

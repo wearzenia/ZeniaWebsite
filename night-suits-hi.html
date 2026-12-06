@@ -208,7 +208,7 @@
     .story img { aspect-ratio:3/4; object-fit:cover; object-position:top; width:100%; }
 
     /* Gallery (from A) */
-    .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px; }
+    .gallery { display:grid; grid-template-columns:repeat(var(--cols,4),1fr); gap:12px; margin-top:24px; }
     .gallery figure { margin:0; }
     .gallery img { aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:3px; }
     .gallery figcaption { font-size:13px; color:var(--mid); margin-top:6px; }
@@ -273,6 +273,7 @@
     .fabrics.few { grid-template-columns:repeat(3,1fr); }
     .two ol li h3 { font-size:21px; }
     .gallery figcaption { line-height:1.4; }
+    .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
@@ -288,7 +289,12 @@
       .facts { grid-template-columns:1fr 1fr; }
       .facts div:nth-child(3) { border-left:none; }
       .facts div:nth-child(n+3) { border-top:1px solid var(--rule); }
-      .gallery, .fabrics { grid-template-columns:1fr 1fr; }
+      .fabrics { grid-template-columns:1fr 1fr; }
+      /* Phones: photos become a swipeable row */
+      .gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
+      .gallery::-webkit-scrollbar { display:none; }
+      .gallery figure { flex:0 0 72%; scroll-snap-align:start; }
+      .swipe-hint { display:block; }
       .steps { grid-template-columns:1fr; }
       .more .grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:42%; overflow-x:auto; }
       section.block { padding-top:56px; }
@@ -354,16 +360,12 @@
         <p class="label">डिज़ाइन</p>
         <h2>नाइट सूट डिज़ाइन, <em>सैटिन और प्रिंट</em></h2>
         <p>डिज़ाइन अक्सर बदलते हैं — आपकी नज़दीकी दुकान पर नए प्रिंट और रंग हो सकते हैं। नई नाइट सूट्स सबसे पहले देखने के लिए <a href="https://www.instagram.com/wearzenia">@wearzenia</a> फ़ॉलो करें।</p>
-        <div class="gallery">
+        <div class="gallery" style="--cols:3">
           <figure><img src="./Assets/nightsuits/nightsuit1.webp" alt="कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट</figcaption></figure>
           <figure><img src="./Assets/nightsuits/nightsuit2.webp" alt="बेज पत्तियों के प्रिंट वाला सफ़ेद नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>बेज पत्तियों के प्रिंट वाला सफ़ेद नाइट सूट</figcaption></figure>
           <figure><img src="./Assets/nightsuits/nightsuit3.webp" alt="मैरून सैटिन नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>मैरून सैटिन नाइट सूट</figcaption></figure>
-          <figure><img src="./Assets/nightsuits/nightsuit1.webp" alt="कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट</figcaption></figure>
-          <figure><img src="./Assets/nightsuits/nightsuit2.webp" alt="बेज पत्तियों के प्रिंट वाला सफ़ेद नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>बेज पत्तियों के प्रिंट वाला सफ़ेद नाइट सूट</figcaption></figure>
-          <figure><img src="./Assets/nightsuits/nightsuit3.webp" alt="मैरून सैटिन नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>मैरून सैटिन नाइट सूट</figcaption></figure>
-          <figure><img src="./Assets/nightsuits/nightsuit1.webp" alt="कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट</figcaption></figure>
-          <figure><img src="./Assets/nightsuits/nightsuit2.webp" alt="बेज पत्तियों के प्रिंट वाला सफ़ेद नाइट सूट" width="896" height="1200" loading="lazy"><figcaption>बेज पत्तियों के प्रिंट वाला सफ़ेद नाइट सूट</figcaption></figure>
         </div>
+        <p class="swipe-hint">और देखने के लिए स्वाइप करें →</p>
       </section>
 
       <section class="block more">
@@ -423,7 +425,7 @@
             <div><dt>किसके लिए बढ़िया</dt><dd>सुकून भरी नींद, घर पर छुट्टी के दिन, हनीमून और ट्रूसो, उपहार</dd></div>
             <div><dt>ब्रांड</dt><dd>Zenia® — सचिन क्रिएशन, मुंबई — 17+ साल</dd></div>
           </dl>
-          <img class="side-img" src="./Assets/nightsuits/nightsuit1.webp" alt="कॉलर वाली शर्ट और पायजामे के साथ हल्का नीला प्रिंटेड नाइट सूट" width="896" height="1200" loading="lazy">
+          
         </div>
       </section>
 

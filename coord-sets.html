@@ -48,17 +48,7 @@
    "image": [
     "https://wearzenia.com/Assets/coords/coordset1.webp",
     "https://wearzenia.com/Assets/coords/coordset2.webp",
-    "https://wearzenia.com/Assets/coords/coordset3.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-01.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-02.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-03.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-04.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-05.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-06.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-07.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-08.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-09.webp",
-    "https://wearzenia.com/Assets/coords/catalogue/coord-catalogue-10.webp"
+    "https://wearzenia.com/Assets/coords/coordset3.webp"
    ],
    "isPartOf": {
     "@type": "WebSite",
@@ -218,7 +208,7 @@
     .story img { aspect-ratio:3/4; object-fit:cover; object-position:top; width:100%; }
 
     /* Gallery (from A) */
-    .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px; }
+    .gallery { display:grid; grid-template-columns:repeat(var(--cols,4),1fr); gap:12px; margin-top:24px; }
     .gallery figure { margin:0; }
     .gallery img { aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:3px; }
     .gallery figcaption { font-size:13px; color:var(--mid); margin-top:6px; }
@@ -283,6 +273,7 @@
     .fabrics.few { grid-template-columns:repeat(3,1fr); }
     .two ol li h3 { font-size:21px; }
     .gallery figcaption { line-height:1.4; }
+    .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
@@ -298,7 +289,12 @@
       .facts { grid-template-columns:1fr 1fr; }
       .facts div:nth-child(3) { border-left:none; }
       .facts div:nth-child(n+3) { border-top:1px solid var(--rule); }
-      .gallery, .fabrics { grid-template-columns:1fr 1fr; }
+      .fabrics { grid-template-columns:1fr 1fr; }
+      /* Phones: photos become a swipeable row */
+      .gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
+      .gallery::-webkit-scrollbar { display:none; }
+      .gallery figure { flex:0 0 72%; scroll-snap-align:start; }
+      .swipe-hint { display:block; }
       .steps { grid-template-columns:1fr; }
       .more .grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:42%; overflow-x:auto; }
       section.block { padding-top:56px; }
@@ -364,20 +360,12 @@
         <p class="label">Designs</p>
         <h2>Co-ord set designs, <em>prints and patterns</em></h2>
         <p>Designs change often — your nearest store may have new prints and colours. Follow <a href="https://www.instagram.com/wearzenia">@wearzenia</a> to see new co-ord sets first.</p>
-        <div class="gallery">
+        <div class="gallery" style="--cols:3">
+          <figure><img src="./Assets/coords/coordset1.webp" alt="Black floral co-ord set with shirt and pants" width="896" height="1200" loading="lazy"><figcaption>Black floral co-ord set with shirt and pants</figcaption></figure>
           <figure><img src="./Assets/coords/coordset2.webp" alt="Pink floral printed co-ord set" width="896" height="1200" loading="lazy"><figcaption>Pink floral printed co-ord set</figcaption></figure>
           <figure><img src="./Assets/coords/coordset3.webp" alt="Mauve printed kurta-style co-ord set with pants" width="896" height="1200" loading="lazy"><figcaption>Mauve printed kurta-style co-ord set with pants</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-01.webp" alt="Rayon co-ord set for women — catalogue design 1" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 1</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-02.webp" alt="Rayon co-ord set for women — catalogue design 2" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 2</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-03.webp" alt="Rayon co-ord set for women — catalogue design 3" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 3</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-04.webp" alt="Rayon co-ord set for women — catalogue design 4" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 4</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-05.webp" alt="Rayon co-ord set for women — catalogue design 5" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 5</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-06.webp" alt="Rayon co-ord set for women — catalogue design 6" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 6</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-07.webp" alt="Rayon co-ord set for women — catalogue design 7" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 7</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-08.webp" alt="Rayon co-ord set for women — catalogue design 8" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 8</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-09.webp" alt="Rayon co-ord set for women — catalogue design 9" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 9</figcaption></figure>
-          <figure><img src="./Assets/coords/catalogue/coord-catalogue-10.webp" alt="Rayon co-ord set for women — catalogue design 10" width="896" height="1200" loading="lazy"><figcaption>Rayon co-ord set for women — catalogue design 10</figcaption></figure>
         </div>
+        <p class="swipe-hint">Swipe for more →</p>
       </section>
 
       <section class="block more">
@@ -438,7 +426,7 @@
             <div><dt>Great for</dt><dd>Sleep, work-from-home days, lounging, travel, college and casual wear</dd></div>
             <div><dt>Brand</dt><dd>Zenia® by Sachin Creation, Mumbai — 17+ years</dd></div>
           </dl>
-          <img class="side-img" src="./Assets/coords/coordset3.webp" alt="Mauve printed kurta-style co-ord set with pants" width="896" height="1200" loading="lazy">
+          
         </div>
       </section>
 

@@ -209,7 +209,7 @@
     .story img { aspect-ratio:3/4; object-fit:cover; object-position:top; width:100%; }
 
     /* Gallery (from A) */
-    .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:24px; }
+    .gallery { display:grid; grid-template-columns:repeat(var(--cols,4),1fr); gap:12px; margin-top:24px; }
     .gallery figure { margin:0; }
     .gallery img { aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:3px; }
     .gallery figcaption { font-size:13px; color:var(--mid); margin-top:6px; }
@@ -274,6 +274,7 @@
     .fabrics.few { grid-template-columns:repeat(3,1fr); }
     .two ol li h3 { font-size:21px; }
     .gallery figcaption { line-height:1.4; }
+    .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
@@ -289,7 +290,12 @@
       .facts { grid-template-columns:1fr 1fr; }
       .facts div:nth-child(3) { border-left:none; }
       .facts div:nth-child(n+3) { border-top:1px solid var(--rule); }
-      .gallery, .fabrics { grid-template-columns:1fr 1fr; }
+      .fabrics { grid-template-columns:1fr 1fr; }
+      /* Phones: photos become a swipeable row */
+      .gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; margin-right:-20px; padding-right:20px; scrollbar-width:none; }
+      .gallery::-webkit-scrollbar { display:none; }
+      .gallery figure { flex:0 0 72%; scroll-snap-align:start; }
+      .swipe-hint { display:block; }
       .steps { grid-template-columns:1fr; }
       .more .grid { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:42%; overflow-x:auto; }
       section.block { padding-top:56px; }
@@ -355,16 +361,13 @@
         <p class="label">Designs</p>
         <h2>Printed nighty designs, <em>everyday to festive</em></h2>
         <p>Designs change often — your nearest store may have new prints and colours. Follow <a href="https://www.instagram.com/wearzenia">@wearzenia</a> to see new nighties first.</p>
-        <div class="gallery">
-          <figure><img src="./Assets/nighties/nighty1.webp" alt="Green printed full-length nighty with short sleeves" width="896" height="1200" loading="lazy"><figcaption>Green printed full-length nighty with short sleeves</figcaption></figure>
-          <figure><img src="./Assets/nighties/nighty2.webp" alt="Black nighty with gold rose print" width="896" height="1200" loading="lazy"><figcaption>Black nighty with gold rose print</figcaption></figure>
-          <figure><img src="./Assets/nighties/nighty3.webp" alt="Dark purple floral nighty with lace sleeves" width="896" height="1200" loading="lazy"><figcaption>Dark purple floral nighty with lace sleeves</figcaption></figure>
+        <div class="gallery" style="--cols:4">
           <figure><img src="./Assets/hero/nighty.webp" alt="Woman in a maroon full-length nighty with beige leaf print, sitting on a bed" width="896" height="1200" loading="lazy"><figcaption>Woman in a maroon full-length nighty with beige leaf print, sitting on a bed</figcaption></figure>
           <figure><img src="./Assets/nighties/nighty1.webp" alt="Green printed full-length nighty with short sleeves" width="896" height="1200" loading="lazy"><figcaption>Green printed full-length nighty with short sleeves</figcaption></figure>
           <figure><img src="./Assets/nighties/nighty2.webp" alt="Black nighty with gold rose print" width="896" height="1200" loading="lazy"><figcaption>Black nighty with gold rose print</figcaption></figure>
           <figure><img src="./Assets/nighties/nighty3.webp" alt="Dark purple floral nighty with lace sleeves" width="896" height="1200" loading="lazy"><figcaption>Dark purple floral nighty with lace sleeves</figcaption></figure>
-          <figure><img src="./Assets/hero/nighty.webp" alt="Woman in a maroon full-length nighty with beige leaf print, sitting on a bed" width="896" height="1200" loading="lazy"><figcaption>Woman in a maroon full-length nighty with beige leaf print, sitting on a bed</figcaption></figure>
         </div>
+        <p class="swipe-hint">Swipe for more →</p>
       </section>
 
       <section class="block more">
@@ -432,7 +435,7 @@
             <div><dt>Great for</dt><dd>Everyday sleep, summer nights, all-day comfort at home, gifting</dd></div>
             <div><dt>Brand</dt><dd>Zenia® by Sachin Creation, Mumbai — 17+ years</dd></div>
           </dl>
-          <img class="side-img" src="./Assets/nighties/nighty3.webp" alt="Dark purple floral nighty with lace sleeves" width="896" height="1200" loading="lazy">
+          
         </div>
       </section>
 
