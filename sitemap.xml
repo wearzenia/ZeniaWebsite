@@ -155,4 +155,74 @@
     <lastmod>2026-12-06</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://wearzenia.com/guides.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/guides-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/guides-hi.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/guides-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/wholesale-nightwear.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/wholesale-nightwear.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/wholesale-nightwear-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/wholesale-nightwear-hi.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/wholesale-nightwear.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/wholesale-nightwear-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/best-nighty-fabric-for-summer.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/best-nighty-fabric-for-summer.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/best-nighty-fabric-for-summer-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/best-nighty-fabric-for-summer-hi.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/best-nighty-fabric-for-summer.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/best-nighty-fabric-for-summer-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/hospital-bag-checklist.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/hospital-bag-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/hospital-bag-checklist-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/hospital-bag-checklist-hi.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/hospital-bag-checklist.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/hospital-bag-checklist-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/bridal-trousseau-nightwear.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/bridal-trousseau-nightwear.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/bridal-trousseau-nightwear-hi.html"/>
+  </url>
+  <url>
+    <loc>https://wearzenia.com/bridal-trousseau-nightwear-hi.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://wearzenia.com/bridal-trousseau-nightwear.html"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://wearzenia.com/bridal-trousseau-nightwear-hi.html"/>
+  </url>
 </urlset>

@@ -203,6 +203,16 @@ def json_ld(c, lang):
     return s.replace("</", "<\\/")
 
 
+def guide_link(c, lang):
+    """A link to a related guide article (titles come from tools/guides_data.py)."""
+    if not c.get("guide"):
+        return ""
+    from guides_data import GUIDES
+    g = {x["slug"]: x for x in GUIDES}[c["guide"]]
+    return (f'<p class="guide-link">{e(UI[lang]["read_guide"])} '
+            f'<a href="./{c["guide"]}{UI[lang]["suffix"]}.html">{e(g[lang]["card"])} →</a></p>')
+
+
 def build(c, lang):
     t, u = c[lang], UI[lang]
     other = "hi" if lang == "en" else "en"
@@ -312,6 +322,7 @@ def build(c, lang):
         "LABEL_GLANCE": e(u["label_glance"]), "DETAILS_H2": e(u["details_h2"]), "DL": dl,
         "SIDE_IMG": img(c["side_img"], lang, cls="side-img") if c["side_img"] else "",
         "GALLERY_COLS": str(min(len(c["gallery"]), 4)),
+        "GUIDE_LINK": guide_link(c, lang),
         "SWIPE": "Swipe for more" if lang == "en" else "और देखने के लिए स्वाइप करें",
         "LABEL_FAQ": e(u["label_faq"]), "FAQ_H2": e(fill(u["faq_h2"], t)), "FAQ_NOTE": u["faq_note"],
         "FAQ": faq_html,

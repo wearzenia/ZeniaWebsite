@@ -33,6 +33,7 @@ jobs:
       # uploaded to e.g. Assets/nightsuits/ appears on the site automatically
       - run: pip install pillow
       - run: python tools/build-collections.py
+      - run: python tools/build-guides.py
 
       - run: npm ci
       - run: npm run build

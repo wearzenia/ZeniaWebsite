@@ -102,6 +102,7 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ NIGHTIES
     {
         "slug": "nighties",
+        "guide": "best-nighty-fabric-for-summer",
         "folder": "nighties",  # every photo in Assets/nighties/ is shown on this page
         "extra": ["Assets/hero/nighty.webp"],
         "hero": "Assets/hero/nighty.webp",
@@ -293,6 +294,7 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ CO-ORD SETS
     {
         "slug": "coord-sets",
+        "guide": "best-nighty-fabric-for-summer",
         "folder": "coords",  # every photo in Assets/coords/ is shown on this page
         "extra": [],
         "hero": "Assets/coords/coordset1.webp",
@@ -356,6 +358,7 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ NIGHT SUITS
     {
         "slug": "night-suits",
+        "guide": "bridal-trousseau-nightwear",
         "folder": "nightsuits",  # every photo in Assets/nightsuits/ is shown on this page
         "extra": [],
         "hero": "Assets/nightsuits/nightsuit3.webp",
@@ -419,6 +422,7 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ MIDI DRESSES
     {
         "slug": "midi-dresses",
+        "guide": "best-nighty-fabric-for-summer",
         "folder": "midi",  # every photo in Assets/midi/ is shown on this page
         "extra": [],
         "hero": "Assets/midi/midi1.webp",
@@ -482,6 +486,7 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ FEEDING NIGHTIES
     {
         "slug": "feeding-nighties",
+        "guide": "hospital-bag-checklist",
         "folder": "feedingnighty",  # every photo in Assets/feedingnighty/ is shown on this page
         "extra": [],
         "hero": "Assets/feedingnighty/feedingnighty1.webp",
@@ -545,6 +550,7 @@ COLLECTIONS = [
     # ------------------------------------------------------------------ FANCY NIGHTWEAR
     {
         "slug": "fancy-nightwear",
+        "guide": "bridal-trousseau-nightwear",
         "folder": "fancy",  # every photo in Assets/fancy/ is shown on this page
         "extra": [],
         "hero": "Assets/fancy/fancy1.webp",
@@ -630,7 +636,7 @@ UI = {
         "steps": [("Visit a nearby store", "Any women's clothing, ethnic wear or nightwear store in your area."),
                   ("Ask for Zenia {short}", "If the store doesn't have your design, they can order it for you."),
                   ("Can't find one? WhatsApp us", "Send your city and we'll tell you where to find Zenia near you.")],
-        "label_guide": "Buying guide", "label_glance": "At a glance", "details_h2": "Details",
+        "label_guide": "Buying guide", "read_guide": "Read our guide:", "label_glance": "At a glance", "details_h2": "Details",
         "dl": ["Fabrics", "Typical price", "Sizes", "Great for", "Brand"],
         "sizes": "Inclusive size range", "brand": "Zenia® by Sachin Creation, Mumbai — 17+ years",
         "label_faq": "Questions", "faq_h2": "{Short} FAQs",
@@ -665,7 +671,7 @@ UI = {
         "steps": [("पास की दुकान पर जाएँ", "आपके इलाके की कोई भी महिलाओं के कपड़ों, एथनिक वियर या नाइटवियर की दुकान।"),
                   ("Zenia {short} माँगें", "अगर दुकान पर आपका डिज़ाइन न हो, तो वे आपके लिए मँगवा सकते हैं।"),
                   ("नहीं मिला? WhatsApp करें", "अपना शहर भेजें, हम बताएँगे कि आपके पास Zenia कहाँ मिलेगा।")],
-        "label_guide": "ख़रीदने की गाइड", "label_glance": "एक नज़र में", "details_h2": "जानकारी",
+        "label_guide": "ख़रीदने की गाइड", "read_guide": "हमारी गाइड पढ़ें:", "label_glance": "एक नज़र में", "details_h2": "जानकारी",
         "dl": ["फैब्रिक", "आम कीमत", "साइज़", "किसके लिए बढ़िया", "ब्रांड"],
         "sizes": "हर किसी के लिए साइज़", "brand": "Zenia® — सचिन क्रिएशन, मुंबई — 17+ साल",
         "label_faq": "सवाल", "faq_h2": "{Short} से जुड़े सवाल",
