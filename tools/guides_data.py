@@ -505,7 +505,7 @@ SIZE_PAGE = {
         "how_h2": "How we measure",
         "shop_h2": "Shop by collection",
         "faq": [
-            ("How do I find my nighty size?", "Lay a nighty you already own and love flat. Measure across the chest just below the armholes, and from the top of the shoulder down to the hem. Pick the Zenia size with the closest numbers — if you're between sizes, pick the larger one for comfort."),
+            ("How do I find my nighty size?", "Lay a nighty you already own and love flat. Measure straight across the chest just below the armholes and double it, then measure from the top of the shoulder down to the hem. Pick the Zenia size with the closest numbers — if you're between sizes, pick the larger one for comfort."),
             ("Are these body measurements?", "No. These are measurements of the garment, not the body. Nightwear is cut with room to move, so compare them with a piece you already own rather than with a body measurement."),
             ("What if my size isn't at my store?", "Ask the store to order it for you, or message us on WhatsApp with your city and size and we'll help."),
         ],
@@ -523,7 +523,7 @@ SIZE_PAGE = {
         "how_h2": "हम कैसे नापते हैं",
         "shop_h2": "संग्रह देखें",
         "faq": [
-            ("मेरी नाइटी का साइज़ कैसे पता करें?", "अपनी कोई पसंदीदा नाइटी समतल फैलाएँ। बाँह के घेरे के ठीक नीचे छाती के आर-पार नापें, और कंधे के ऊपर से नीचे किनारे तक लंबाई। सबसे करीब नाप वाला Zenia साइज़ चुनें — दो साइज़ के बीच हों तो आराम के लिए बड़ा लें।"),
+            ("मेरी नाइटी का साइज़ कैसे पता करें?", "अपनी कोई पसंदीदा नाइटी समतल फैलाएँ। बाँह के घेरे के ठीक नीचे छाती को सीधा आर-पार नापकर दोगुना करें, और कंधे के ऊपर से नीचे किनारे तक लंबाई नापें। सबसे करीब नाप वाला Zenia साइज़ चुनें — दो साइज़ के बीच हों तो आराम के लिए बड़ा लें।"),
             ("क्या ये शरीर के नाप हैं?", "नहीं। ये कपड़े के नाप हैं, शरीर के नहीं। नाइटवियर आराम के लिए ढीला कटा होता है, इसलिए इन्हें शरीर के नाप से नहीं, अपने किसी कपड़े से मिलाएँ।"),
             ("अगर मेरा साइज़ दुकान पर न हो?", "दुकान से अपने लिए मँगवाने को कहें, या अपने शहर और साइज़ के साथ WhatsApp पर संदेश भेजें — हम मदद करेंगे।"),
         ],

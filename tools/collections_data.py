@@ -96,11 +96,12 @@ FABRICS = {
 }
 
 # ---------------------------------------------------------------------------
-# Size charts (garment measurements in inches, laid flat). cm are worked out.
+# Size charts (garment measurements in inches). Chest is all the way round, except kaftans
+# (edge to edge, one side). cm are worked out.
 # Shown on the collection page and on size-chart.html; also makes the PDF.
 # ---------------------------------------------------------------------------
 SIZE_CHARTS = {
-    "nighties": [("nighty", [("L", 22, 56), ("XL", 25, 59.5), ("XXL", 28, 59.5)])],
+    "nighties": [("nighty", [("L", 44, 56), ("XL", 50, 59.5), ("XXL", 56, 59.5)])],
     "kaftans": [("kaftan", [("L", 48, 56), ("XL", 60, 56), ("XXL", 70, 56)])],
     "night-suits": [("top", [("M", 38, 26), ("L", 40, 26.5), ("XL", 44, 28), ("XXL", 46, 29)]),
                     ("pyjama", [("M", None, 40), ("L", None, 40), ("XL", None, 40.5), ("XXL", None, 41.5)])],
@@ -109,12 +110,12 @@ SIZE_WORDS = {
     "en": {
         "titles": {"nighty": "Nighties", "kaftan": "Kaftans", "top": "Night suit · top", "pyjama": "Night suit · pyjama"},
         "drawing": {"nighty": "Nighty", "kaftan": "Kaftan", "top": "Night suit top", "pyjama": "Night suit pyjama"},
-        "size": "Size", "chest": "Chest", "length": "Length", "relaxed": "Relaxed fit", "flat": "Garment laid flat",
+        "size": "Size", "chest": "Chest", "length": "Length", "relaxed": "Relaxed fit", "flat": "Garment measurements",
         "label": "Size chart", "h2": ("Find your", "size"),
-        "intro": "Garment measurements, taken with the piece laid flat — in inches, with cm below each value.",
-        "how": [("Chest", "across the chest, just below the armholes."),
+        "intro": "Garment measurements in inches, with cm below each value.",
+        "how": [("Chest", "all the way round, just below the armholes. With the garment laid flat, measure straight across and double it."),
                 ("Length", "from the top of the shoulder (or the waistband, for pyjamas) down to the hem.")],
-        "how_kaftan": ("Kaftans", "the chest is measured edge to edge, across the full width."),
+        "how_kaftan": ("Kaftans", "the chest is measured edge to edge across the full width, laid flat — not doubled."),
         "note": "These are measurements of the garment, not the body. For the best fit, compare them with a nightwear piece you already own and love.",
         "full": "Full size chart", "pdf": "Download the size chart (PDF)",
         "fact": "Size chart on this page", "dl": "{sizes} — see the size chart",
@@ -123,12 +124,12 @@ SIZE_WORDS = {
     "hi": {
         "titles": {"nighty": "नाइटीज़", "kaftan": "काफ्तान", "top": "नाइट सूट · टॉप", "pyjama": "नाइट सूट · पायजामा"},
         "drawing": {"nighty": "नाइटी", "kaftan": "काफ्तान", "top": "नाइट सूट टॉप", "pyjama": "नाइट सूट पायजामा"},
-        "size": "साइज़", "chest": "छाती", "length": "लंबाई", "relaxed": "ढीला फिट", "flat": "कपड़ा फैलाकर नापा गया",
+        "size": "साइज़", "chest": "छाती", "length": "लंबाई", "relaxed": "ढीला फिट", "flat": "कपड़े के नाप",
         "label": "साइज़ चार्ट", "h2": ("अपना सही", "साइज़ चुनें"),
-        "intro": "कपड़े का नाप, उसे समतल फैलाकर — इंच में, हर नाप के नीचे सेमी में।",
-        "how": [("छाती", "छाती के आर-पार, बाँह के घेरे के ठीक नीचे।"),
+        "intro": "कपड़े के नाप इंच में, हर नाप के नीचे सेमी में।",
+        "how": [("छाती", "पूरी गोलाई में, बाँह के घेरे के ठीक नीचे। कपड़ा समतल फैलाकर सीधा आर-पार नापें और दोगुना करें।"),
                 ("लंबाई", "कंधे के ऊपर से (पायजामे में कमरबंद से) नीचे किनारे तक।")],
-        "how_kaftan": ("काफ्तान", "छाती पूरी चौड़ाई में, एक किनारे से दूसरे किनारे तक नापी जाती है।"),
+        "how_kaftan": ("काफ्तान", "छाती फैलाकर पूरी चौड़ाई में, एक किनारे से दूसरे किनारे तक नापी जाती है — दोगुनी नहीं की जाती।"),
         "note": "ये कपड़े के नाप हैं, शरीर के नहीं। सही फिट के लिए इन्हें अपने किसी पसंदीदा नाइटवियर से मिलाएँ।",
         "full": "पूरा साइज़ चार्ट", "pdf": "साइज़ चार्ट डाउनलोड करें (PDF)",
         "fact": "साइज़ चार्ट इसी पेज पर", "dl": "{sizes} — साइज़ चार्ट देखें",
