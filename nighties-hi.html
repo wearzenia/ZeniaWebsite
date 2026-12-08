@@ -118,7 +118,7 @@
      "name": "सही साइज़ कैसे चुनें?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "कंधों और छाती पर जगह वाला ढीला फिट चुनें। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें। Zenia हर किसी के लिए साइज़ में आता है — अपनी दुकान पर या WhatsApp पर पूछें।"
+      "text": "Zenia नाइटीज़ के साइज़: L, XL, XXL। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा नाइटी से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।"
      }
     },
     {
@@ -277,6 +277,29 @@
     .gallery figcaption { line-height:1.4; }
     .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
+    /* Size charts */
+    .sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; margin-top:24px; }
+    .size-card { background:#fff; border:1px solid var(--border); display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; padding:20px; }
+    .size-card figure { text-align:center; }
+    .size-card figcaption { font-family:'Cormorant Garamond','Hind',serif; font-size:17px; color:var(--char); margin-top:4px; }
+    .garment { width:100%; height:auto; display:block; }
+    .garment .g { fill:var(--blush); stroke:var(--char); stroke-width:1.3; stroke-linejoin:round; }
+    .garment .d { fill:none; stroke:var(--char); stroke-width:.9; opacity:.55; }
+    .garment .b { fill:var(--char); }
+    .garment .m { stroke:var(--red); stroke-width:1.2; }
+    .garment .p { fill:var(--red); }
+    .garment .t { fill:var(--red); font:500 7.5px 'DM Sans','Hind',sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--blush); stroke-width:2.4; }
+    table.size-table { width:100%; min-width:0; border-collapse:collapse; background:#fff; font-size:15px; }
+    .size-table caption { text-align:left; font-family:'Cormorant Garamond','Hind',serif; font-size:24px; color:var(--char); padding-bottom:8px; }
+    .size-table thead th { background:var(--char); color:#fff; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; padding:9px 10px; text-align:center; }
+    .size-table thead th:first-child { text-align:left; }
+    .size-table td, .size-table tbody th { padding:9px 10px; border-bottom:1px solid var(--border); text-align:center; color:var(--char); font-weight:500; vertical-align:middle; }
+    .size-table tbody th { text-align:left; color:var(--red); font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:400; background:none; letter-spacing:0; text-transform:none; }
+    .size-table tbody tr:nth-child(even) { background:var(--blush); }
+    .size-table small { display:block; font-size:11px; color:var(--stone); font-weight:400; }
+    .size-how { margin-top:20px; font-size:15px; line-height:1.8; }
+    .size-how b, .size-note b { color:var(--char); font-weight:500; }
+    .size-note { margin-top:10px; font-size:14px; border:1px solid var(--border); background:#fff; padding:12px 16px; }
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
     footer a { color:rgba(255,255,255,.75); text-decoration:none; }
@@ -303,6 +326,12 @@
       .buy { margin-top:56px; padding:52px 0; }
     }
     @media (max-width:600px) {
+      .sizes { grid-template-columns:1fr; }
+      .size-card { grid-template-columns:1fr; gap:10px; padding:16px 12px; }
+      .size-card figure { display:flex; align-items:center; justify-content:center; gap:12px; }
+      .size-card .garment { width:110px; }
+      .size-card figcaption { font-size:20px; margin:0; }
+      .size-table td, .size-table tbody th, .size-table thead th { padding-left:6px; padding-right:6px; }
       header nav a.hide-sm { display:none; }
       header nav a { margin-left:12px; }
       .btn { flex:1 1 100%; }
@@ -343,7 +372,7 @@
     <div class="facts">
       <div><b>₹799+</b><span>आम MRP, ज़्यादातर डिज़ाइन लगभग ₹2,000 तक</span></div>
       <div><b>9 फैब्रिक</b><span>कॉटन … सिल्की डेनिम</span></div>
-      <div><b>सभी साइज़</b><span>हर किसी के लिए साइज़</span></div>
+      <div><b>L–XXL</b><span>साइज़ चार्ट इसी पेज पर</span></div>
       <div><b>700+ दुकानें</b><span>पूरे भारत में</span></div>
     </div>
 
@@ -401,6 +430,18 @@
           <div><h3>सिल्की डेनिम</h3><p>डेनिम जैसा कैज़ुअल लुक, रेशमी मुलायम एहसास के साथ।</p><b>कैज़ुअल पूरे दिन और यात्रा के लिए</b></div>
         </div>
       </section>
+
+      <section class="block" id="size-chart">
+        <p class="label">साइज़ चार्ट</p>
+        <h2>अपना सही <em>साइज़ चुनें</em></h2>
+        <p>कपड़े का नाप, उसे समतल फैलाकर — इंच में, हर नाप के नीचे सेमी में।</p>
+        <div class="sizes">
+          <div class="size-card"><figure><svg class="garment" viewBox="0 0 130 150" role="img" aria-label="नाइटी"><path d="M47 16 Q60 28 73 16 L92 24 L100 44 L86 50 L84 46 L98 140 L22 140 L36 46 L34 50 L20 44 L28 24 Z" class="g"/><path d="M37 56 H83" class="m"/><circle cx="37" cy="56" r="1.8" class="p"/><circle cx="83" cy="56" r="1.8" class="p"/><text x="60.0" y="52" class="t">छाती</text><path d="M118 16 V140" class="m"/><circle cx="118" cy="16" r="1.8" class="p"/><circle cx="118" cy="140" r="1.8" class="p"/><text x="118" y="78.0" class="t" transform="rotate(90 118 78.0)" dy="-4">लंबाई</text></svg><figcaption>नाइटी</figcaption></figure><table class="size-table"><caption>नाइटीज़</caption><thead><tr><th scope="col">साइज़</th><th scope="col">छाती</th><th scope="col">लंबाई</th></tr></thead><tbody><tr><th scope="row">L</th><td>22″<small>56 cm</small></td><td>56″<small>142 cm</small></td></tr><tr><th scope="row">XL</th><td>25″<small>64 cm</small></td><td>59.5″<small>151 cm</small></td></tr><tr><th scope="row">XXL</th><td>28″<small>71 cm</small></td><td>59.5″<small>151 cm</small></td></tr></tbody></table></div>
+        </div>
+        <p class="size-how"><b>छाती</b> — छाती के आर-पार, बाँह के घेरे के ठीक नीचे।<br><b>लंबाई</b> — कंधे के ऊपर से (पायजामे में कमरबंद से) नीचे किनारे तक।</p>
+        <p class="size-note">ये कपड़े के नाप हैं, शरीर के नहीं। सही फिट के लिए इन्हें अपने किसी पसंदीदा नाइटवियर से मिलाएँ।</p>
+        <p class="guide-link"><a href="./size-chart-hi.html">पूरा साइज़ चार्ट →</a> · <a href="./Assets/zenia-size-chart.pdf">साइज़ चार्ट डाउनलोड करें (PDF)</a></p>
+      </section>
     </div>
 
     <section class="buy" id="where-to-buy"><div class="wrap">
@@ -421,7 +462,7 @@
           <h2>सही नाइटी <em>कैसे चुनें</em></h2>
           <ol>
             <li><h3>मौसम के हिसाब से फैब्रिक चुनें</h3><p>गर्मी के लिए कॉटन, रेयॉन और लिनन रेयॉन; साल भर के आराम के लिए मोडल; ठंडी रातों के लिए अल्पाइन। ऊपर दी गई फैब्रिक गाइड देखें।</p></li>
-            <li><h3>ढीला, आरामदायक फिट चुनें</h3><p>अच्छी नाइटी शरीर से चिपकती नहीं। कंधों और छाती पर जगह देखें — दो साइज़ के बीच हों तो एक साइज़ बड़ा लें।</p></li>
+            <li><h3>ढीला, आरामदायक फिट चुनें</h3><p>अच्छी नाइटी शरीर से चिपकती नहीं। कंधों और छाती पर जगह देखें — ऊपर साइज़ चार्ट देखें, और दो साइज़ के बीच हों तो एक साइज़ बड़ा लें।</p></li>
             <li><h3>लंबाई तय करें</h3><p>घर के लिए फुल-लेंथ नाइटी सबसे बढ़िया है। छोटी लंबाई के लिए <a href="./midi-dresses-hi.html">मिडी ड्रेस</a> या <a href="./short-kaftans-hi.html">शॉर्ट काफ्तान</a> देखें।</p></li>
             <li><h3>बाँहें और गला देखें</h3><p>छोटी बाँहें ठंडक देती हैं; आगे के बटन पहनना आसान बनाते हैं। स्तनपान करा रही हैं? आसान फीडिंग वाली <a href="./feeding-nighties-hi.html">फीडिंग नाइटी</a> चुनें।</p></li>
             <li><h3>मौके के हिसाब से चुनें</h3><p>रोज़ के लिए सादे प्रिंट; कैज़ुअल लुक के लिए सिल्की डेनिम; ट्रूसो, हनीमून और उपहार के लिए सैटिन और सिल्क जैसा <a href="./fancy-nightwear-hi.html">फैंसी नाइटवियर</a>।</p></li>
@@ -434,7 +475,7 @@
           <dl>
             <div><dt>फैब्रिक</dt><dd>कॉटन, रेयॉन, मोडल, अल्पाइन, लिनन रेयॉन, सैटिन, रेयॉन सैटिन, कोरियन सिल्क, सिल्की डेनिम</dd></div>
             <div><dt>आम कीमत</dt><dd>₹799 से — ज़्यादातर डिज़ाइन लगभग ₹2,000 तक</dd></div>
-            <div><dt>साइज़</dt><dd>हर किसी के लिए साइज़</dd></div>
+            <div><dt>साइज़</dt><dd>L, XL, XXL — साइज़ चार्ट देखें</dd></div>
             <div><dt>किसके लिए बढ़िया</dt><dd>रोज़ सोने के लिए, गर्मी की रातें, घर पर पूरे दिन का आराम, उपहार</dd></div>
             <div><dt>ब्रांड</dt><dd>Zenia® — सचिन क्रिएशन, मुंबई — 17+ साल</dd></div>
           </dl>
@@ -448,7 +489,7 @@
           <details open><summary>गर्मी में नाइटी के लिए कौन-सा फैब्रिक सबसे अच्छा है?</summary><p>गर्म और उमस भरे मौसम के लिए कॉटन, रेयॉन, मोडल और लिनन रेयॉन सबसे ठंडे विकल्प हैं — हल्के, हवादार और त्वचा पर मुलायम। सैटिन और सिल्क जैसे फैब्रिक ज़्यादा चिकने और सुंदर होते हैं, ख़ास मौकों के लिए बढ़िया।</p></details>
           <details><summary>नाइटी, नाइटगाउन और नाइटड्रेस में क्या फ़र्क है?</summary><p>तीनों सोने के लिए पहने जाने वाले वन-पीस कपड़े हैं। भारत में नाइटी आम तौर पर ढीली, पूरी लंबाई वाली, अक्सर प्रिंटेड होती है जो सोने और घर पर पहनी जाती है; नाइटगाउन और नाइटड्रेस हल्के या ज़्यादा सजे स्टाइल के लिए कहा जाता है।</p></details>
           <details><summary>क्या नाइटी पूरे दिन घर पर पहन सकते हैं?</summary><p>हाँ। हवादार फैब्रिक की ढीली, फुल-लेंथ नाइटी सोने, घर के काम और आराम — सबके लिए आरामदायक है, और प्रिंटेड डिज़ाइन इतने सलीकेदार हैं कि दरवाज़ा भी खोल सकें।</p></details>
-          <details><summary>सही साइज़ कैसे चुनें?</summary><p>कंधों और छाती पर जगह वाला ढीला फिट चुनें। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें। Zenia हर किसी के लिए साइज़ में आता है — अपनी दुकान पर या WhatsApp पर पूछें।</p></details>
+          <details><summary>सही साइज़ कैसे चुनें?</summary><p>Zenia नाइटीज़ के साइज़: L, XL, XXL। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा नाइटी से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।</p></details>
           <details><summary>इसे कैसे धोएँ?</summary><p>हमेशा केयर लेबल देखें। आम तौर पर ठंडे पानी और हल्के डिटर्जेंट से धोएँ, ज़ोर से न निचोड़ें, और रंग चमकदार रखने के लिए छाँव में सुखाएँ।</p></details>
           <details><summary>मेरे पास Zenia नाइटीज़ कहाँ मिलेंगी?</summary><p>Zenia पूरे भारत में 700+ महिलाओं के कपड़ों, एथनिक वियर और नाइटवियर की दुकानों पर मिलता है। नाम लेकर Zenia माँगें, या अपने शहर के साथ WhatsApp पर संदेश भेजें।</p></details>
           <details><summary>क्या आप दुकानों को थोक में नाइटीज़ देते हैं?</summary><p>हाँ। भारत और विदेश के दुकानदार और डिस्ट्रीब्यूटर Zenia रख सकते हैं। थोक, कॉर्पोरेट उपहार, शादी के उपहार और एक्सपोर्ट की पूछताछ का भी स्वागत है।</p></details>

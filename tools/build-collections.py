@@ -19,7 +19,7 @@ from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from collections_data import COLLECTIONS, FABRICS, PHOTOS, UI  # noqa: E402
+from collections_data import COLLECTIONS, FABRICS, PHOTOS, SIZE_CHARTS, SIZE_WORDS, UI  # noqa: E402
 
 SITE = "https://wearzenia.com/"
 WA = "917718912170"
@@ -178,7 +178,11 @@ def manifest():
 
 def faqs(c, lang):
     t, u = c[lang], UI[lang]
-    return list(t["faq"]) + [(fill(q, t), fill(a, t)) for q, a in u["common_faq"]]
+    common = list(u["common_faq"])
+    if c["slug"] in SIZE_CHARTS:
+        q, a = SIZE_WORDS[lang]["faq"]
+        common[0] = (q, a.replace("{sizes}", size_list(c["slug"])).replace("{one}", t["one"]))
+    return list(t["faq"]) + [(fill(q, t), fill(a, t)) for q, a in common]
 
 
 def json_ld(c, lang):
@@ -213,6 +217,100 @@ def guide_link(c, lang):
             f'<a href="./{c["guide"]}{UI[lang]["suffix"]}.html">{e(g[lang]["card"])} →</a></p>')
 
 
+# ---------------------------------------------------------------------------
+# Size charts: drawings + tables (used here, on size-chart.html and in the PDF)
+# ---------------------------------------------------------------------------
+# Outlines in a 130 x 150 box. Each: (garment path, extra detail, chest line or None, length line)
+SIZE_SHAPES = {
+    # Full-length nighty with short set-in sleeves; flares gently to the hem.
+    "nighty": ("M47 16 Q60 28 73 16 L92 24 L100 44 L86 50 L84 46 L98 140 L22 140 L36 46 L34 50 L20 44 L28 24 Z",
+               "", (37, 56, 83), (118, 16, 140)),
+    # Kaftan: one wide, flowing piece with a V neck; inner seams (dashed) form the sleeves.
+    # Chest is measured across the full width, edge to edge.
+    "kaftan": ("M48 14 L58 30 L68 14 L110 22 Q113 80 112 140 L4 140 Q3 80 6 22 Z",
+               "M30 62 Q31 100 30 140 M86 62 Q85 100 86 140", (6.5, 50, 109.5), (122, 14, 140)),
+    # Button-down shirt with a collar and short sleeves.
+    "top": ("M45 18 L54 15 Q60 22 66 15 L75 18 L100 30 L94 52 L84 48 L84 122 L36 122 L36 48 L26 52 L20 30 Z",
+            "M54 15 L58 26 L60 22 M66 15 L62 26 L60 22 M60 24 L60 122", (36, 52, 84), (112, 15, 122)),
+    # Pyjama with a waistband.
+    "pyjama": ("M36 18 L84 18 L90 140 L66 140 L60 58 L54 140 L30 140 Z",
+               "M35.6 28 L84.4 28", None, (104, 18, 140)),
+}
+BUTTONS = {"top": [(60, y) for y in (40, 60, 80, 100)]}
+
+
+def size_svg(kind, lang):
+    w = SIZE_WORDS[lang]
+    path, extra, chest, length = SIZE_SHAPES[kind]
+    out = [f'<path d="{path}" class="g"/>']
+    if extra:
+        dash = ' stroke-dasharray="3 2.5"' if kind == "kaftan" else ""
+        out.append(f'<path d="{extra}" class="d"{dash}/>')
+    out += [f'<circle cx="{x}" cy="{y}" r="1.6" class="b"/>' for x, y in BUTTONS.get(kind, [])]
+    if chest:
+        x1, y, x2 = chest
+        out.append(f'<path d="M{x1} {y} H{x2}" class="m"/><circle cx="{x1}" cy="{y}" r="1.8" class="p"/><circle cx="{x2}" cy="{y}" r="1.8" class="p"/>'
+                   f'<text x="{(x1 + x2) / 2}" y="{y - 4}" class="t">{e(w["chest"])}</text>')
+    x, y1, y2 = length
+    out.append(f'<path d="M{x} {y1} V{y2}" class="m"/><circle cx="{x}" cy="{y1}" r="1.8" class="p"/><circle cx="{x}" cy="{y2}" r="1.8" class="p"/>'
+               f'<text x="{x}" y="{(y1 + y2) / 2}" class="t" transform="rotate(90 {x} {(y1 + y2) / 2})" dy="-4">{e(w["length"])}</text>')
+    return (f'<svg class="garment" viewBox="0 0 130 150" role="img" aria-label="{e(w["drawing"][kind])}">'
+            + "".join(out) + "</svg>")
+
+
+def inch(v):
+    return (f"{v:g}" + "″", f"{int(v * 2.54 + 0.5)} cm")
+
+
+def size_table(kind, rows, lang, caption=True):
+    w = SIZE_WORDS[lang]
+    has_chest = rows[0][1] is not None
+    cols = [w["size"]] + ([w["chest"]] if has_chest else []) + [w["length"]]
+    head = "".join(f'<th scope="col">{e(c)}</th>' for c in cols)
+    body = ""
+    for size, chest, length in rows:
+        cells = "".join(f"<td>{a}<small>{b}</small></td>" for a, b in
+                        ([inch(chest)] if has_chest else []) + [inch(length)])
+        body += f'<tr><th scope="row">{size}</th>{cells}</tr>'
+    cap = f"<caption>{e(w['titles'][kind])}</caption>" if caption else ""
+    return f'<table class="size-table">{cap}<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+
+def size_cards(charts, lang):
+    return "\n          ".join(
+        f'<div class="size-card"><figure>{size_svg(kind, lang)}<figcaption>{e(SIZE_WORDS[lang]["drawing"][kind])}</figcaption></figure>'
+        f'{size_table(kind, rows, lang)}</div>' for kind, rows in charts)
+
+
+def size_list(slug):
+    return ", ".join(r[0] for r in SIZE_CHARTS[slug][0][1])
+
+
+def size_how(lang, kinds=("kaftan",)):
+    w = SIZE_WORDS[lang]
+    items = list(w["how"]) + ([w["how_kaftan"]] if "kaftan" in kinds else [])
+    how = "<br>".join(f"<b>{e(a)}</b> — {e(b)}" for a, b in items)
+    return f'<p class="size-how">{how}</p>\n        <p class="size-note">{e(w["note"])}</p>'
+
+
+def size_section(c, lang):
+    if c["slug"] not in SIZE_CHARTS:
+        return ""
+    w, sfx = SIZE_WORDS[lang], UI[lang]["suffix"]
+    return f"""
+      <section class="block" id="size-chart">
+        <p class="label">{e(w['label'])}</p>
+        <h2>{e(w['h2'][0])} <em>{e(w['h2'][1])}</em></h2>
+        <p>{e(w['intro'])}</p>
+        <div class="sizes">
+          {size_cards(SIZE_CHARTS[c['slug']], lang)}
+        </div>
+        {size_how(lang, [k for k, _ in SIZE_CHARTS[c['slug']]])}
+        <p class="guide-link"><a href="./size-chart{sfx}.html">{e(w['full'])} →</a> · <a href="./Assets/zenia-size-chart.pdf">{e(w['pdf'])}</a></p>
+      </section>
+"""
+
+
 def build(c, lang):
     t, u = c[lang], UI[lang]
     other = "hi" if lang == "en" else "en"
@@ -228,9 +326,15 @@ def build(c, lang):
         fabric_fact = " & ".join(fab_names) if lang == "en" else " और ".join(fab_names)
         fabric_list = {"en": "Soft, breathable fabric", "hi": "मुलायम, हवादार फैब्रिक"}[lang]
 
+    fact_rows = list(u["facts"])
+    sizes_dd = u["sizes"]
+    if c["slug"] in SIZE_CHARTS:
+        rng = SIZE_CHARTS[c["slug"]][0][1]
+        fact_rows[2] = (f"{rng[0][0]}–{rng[-1][0]}", SIZE_WORDS[lang]["fact"])
+        sizes_dd = SIZE_WORDS[lang]["dl"].format(sizes=size_list(c["slug"]))
     facts = "\n      ".join(
         f"<div><b>{e(a.format(price=price, fabric_fact=fabric_fact))}</b><span>{e(b.format(upto=upto, fabric_list=fabric_list))}</span></div>"
-        for a, b in u["facts"])
+        for a, b in fact_rows)
 
     fabric_cards = []
     for f in c["fabrics"]:
@@ -258,7 +362,7 @@ def build(c, lang):
         for i, (h, p) in enumerate(u["steps"], 1))
 
     dl_vals = [", ".join(fab_names), f"{u['from']} {price} — {upto}" if lang == "en" else f"{price} से — {upto}",
-               u["sizes"], t["great_for"], u["brand"]]
+               sizes_dd, t["great_for"], u["brand"]]
     dl = "\n            ".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in zip(u["dl"], dl_vals))
 
     head = f"""<meta charset="UTF-8">
@@ -315,7 +419,7 @@ def build(c, lang):
         "GALLERY_NOTE": fill(u["gallery_note"], t), "GALLERY": gallery,
         "LABEL_MORE": e(u["label_more"]), "MORE_H2": e(u["more_h2"]), "MORE": more,
         "LABEL_FABRIC": e(u["label_fabric"]), "F1": e(f1), "F2": e(f2), "FABRIC_INTRO": e(t["fabric_intro"]),
-        "FAB_CLS": fab_cls, "FABRICS": "\n          ".join(fabric_cards),
+        "SIZE": size_section(c, lang), "FAB_CLS": fab_cls, "FABRICS": "\n          ".join(fabric_cards),
         "LABEL_BUY": e(fill(u["label_buy"], t)), "BUY_H2": u["buy_h2"], "BUY_INTRO": e(fill(u["buy_intro"], t)),
         "STEPS": steps,
         "LABEL_GUIDE": e(u["label_guide"]), "B1": e(b1), "B2": e(b2), "GUIDE": guide,

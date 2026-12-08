@@ -62,6 +62,8 @@ export default defineConfig({
         'bridal-trousseau-nightwear-hi': resolve(__dirname, 'bridal-trousseau-nightwear-hi.html'),
         'wholesale-nightwear': resolve(__dirname, 'wholesale-nightwear.html'),
         'wholesale-nightwear-hi': resolve(__dirname, 'wholesale-nightwear-hi.html'),
+        'size-chart': resolve(__dirname, 'size-chart.html'),
+        'size-chart-hi': resolve(__dirname, 'size-chart-hi.html'),
         contact: resolve(__dirname, 'contact.html'),
         contactHi: resolve(__dirname, 'contact-hi.html'),
         about: resolve(__dirname, 'about-zenia.html'),

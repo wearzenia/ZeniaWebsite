@@ -117,7 +117,7 @@
      "name": "सही साइज़ कैसे चुनें?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "कंधों और छाती पर जगह वाला ढीला फिट चुनें। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें। Zenia हर किसी के लिए साइज़ में आता है — अपनी दुकान पर या WhatsApp पर पूछें।"
+      "text": "Zenia नाइट सूट्स के साइज़: M, L, XL, XXL। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा नाइट सूट से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।"
      }
     },
     {
@@ -276,6 +276,29 @@
     .gallery figcaption { line-height:1.4; }
     .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
+    /* Size charts */
+    .sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; margin-top:24px; }
+    .size-card { background:#fff; border:1px solid var(--border); display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; padding:20px; }
+    .size-card figure { text-align:center; }
+    .size-card figcaption { font-family:'Cormorant Garamond','Hind',serif; font-size:17px; color:var(--char); margin-top:4px; }
+    .garment { width:100%; height:auto; display:block; }
+    .garment .g { fill:var(--blush); stroke:var(--char); stroke-width:1.3; stroke-linejoin:round; }
+    .garment .d { fill:none; stroke:var(--char); stroke-width:.9; opacity:.55; }
+    .garment .b { fill:var(--char); }
+    .garment .m { stroke:var(--red); stroke-width:1.2; }
+    .garment .p { fill:var(--red); }
+    .garment .t { fill:var(--red); font:500 7.5px 'DM Sans','Hind',sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--blush); stroke-width:2.4; }
+    table.size-table { width:100%; min-width:0; border-collapse:collapse; background:#fff; font-size:15px; }
+    .size-table caption { text-align:left; font-family:'Cormorant Garamond','Hind',serif; font-size:24px; color:var(--char); padding-bottom:8px; }
+    .size-table thead th { background:var(--char); color:#fff; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; padding:9px 10px; text-align:center; }
+    .size-table thead th:first-child { text-align:left; }
+    .size-table td, .size-table tbody th { padding:9px 10px; border-bottom:1px solid var(--border); text-align:center; color:var(--char); font-weight:500; vertical-align:middle; }
+    .size-table tbody th { text-align:left; color:var(--red); font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:400; background:none; letter-spacing:0; text-transform:none; }
+    .size-table tbody tr:nth-child(even) { background:var(--blush); }
+    .size-table small { display:block; font-size:11px; color:var(--stone); font-weight:400; }
+    .size-how { margin-top:20px; font-size:15px; line-height:1.8; }
+    .size-how b, .size-note b { color:var(--char); font-weight:500; }
+    .size-note { margin-top:10px; font-size:14px; border:1px solid var(--border); background:#fff; padding:12px 16px; }
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
     footer a { color:rgba(255,255,255,.75); text-decoration:none; }
@@ -302,6 +325,12 @@
       .buy { margin-top:56px; padding:52px 0; }
     }
     @media (max-width:600px) {
+      .sizes { grid-template-columns:1fr; }
+      .size-card { grid-template-columns:1fr; gap:10px; padding:16px 12px; }
+      .size-card figure { display:flex; align-items:center; justify-content:center; gap:12px; }
+      .size-card .garment { width:110px; }
+      .size-card figcaption { font-size:20px; margin:0; }
+      .size-table td, .size-table tbody th, .size-table thead th { padding-left:6px; padding-right:6px; }
       header nav a.hide-sm { display:none; }
       header nav a { margin-left:12px; }
       .btn { flex:1 1 100%; }
@@ -342,7 +371,7 @@
     <div class="facts">
       <div><b>₹1,199+</b><span>आम MRP, ज़्यादातर डिज़ाइन लगभग ₹2,000 तक</span></div>
       <div><b>सैटिन और लिनन रेयॉन</b><span>मुलायम, हवादार फैब्रिक</span></div>
-      <div><b>सभी साइज़</b><span>हर किसी के लिए साइज़</span></div>
+      <div><b>M–XXL</b><span>साइज़ चार्ट इसी पेज पर</span></div>
       <div><b>700+ दुकानें</b><span>पूरे भारत में</span></div>
     </div>
 
@@ -392,6 +421,19 @@
           <div><h3>लिनन रेयॉन</h3><p>ठंडा, हल्की और हवादार बनावट के साथ।</p><b>सबसे गर्म दिनों के लिए</b></div>
         </div>
       </section>
+
+      <section class="block" id="size-chart">
+        <p class="label">साइज़ चार्ट</p>
+        <h2>अपना सही <em>साइज़ चुनें</em></h2>
+        <p>कपड़े का नाप, उसे समतल फैलाकर — इंच में, हर नाप के नीचे सेमी में।</p>
+        <div class="sizes">
+          <div class="size-card"><figure><svg class="garment" viewBox="0 0 130 150" role="img" aria-label="नाइट सूट टॉप"><path d="M45 18 L54 15 Q60 22 66 15 L75 18 L100 30 L94 52 L84 48 L84 122 L36 122 L36 48 L26 52 L20 30 Z" class="g"/><path d="M54 15 L58 26 L60 22 M66 15 L62 26 L60 22 M60 24 L60 122" class="d"/><circle cx="60" cy="40" r="1.6" class="b"/><circle cx="60" cy="60" r="1.6" class="b"/><circle cx="60" cy="80" r="1.6" class="b"/><circle cx="60" cy="100" r="1.6" class="b"/><path d="M36 52 H84" class="m"/><circle cx="36" cy="52" r="1.8" class="p"/><circle cx="84" cy="52" r="1.8" class="p"/><text x="60.0" y="48" class="t">छाती</text><path d="M112 15 V122" class="m"/><circle cx="112" cy="15" r="1.8" class="p"/><circle cx="112" cy="122" r="1.8" class="p"/><text x="112" y="68.5" class="t" transform="rotate(90 112 68.5)" dy="-4">लंबाई</text></svg><figcaption>नाइट सूट टॉप</figcaption></figure><table class="size-table"><caption>नाइट सूट · टॉप</caption><thead><tr><th scope="col">साइज़</th><th scope="col">छाती</th><th scope="col">लंबाई</th></tr></thead><tbody><tr><th scope="row">M</th><td>38″<small>97 cm</small></td><td>26″<small>66 cm</small></td></tr><tr><th scope="row">L</th><td>40″<small>102 cm</small></td><td>26.5″<small>67 cm</small></td></tr><tr><th scope="row">XL</th><td>44″<small>112 cm</small></td><td>28″<small>71 cm</small></td></tr><tr><th scope="row">XXL</th><td>46″<small>117 cm</small></td><td>29″<small>74 cm</small></td></tr></tbody></table></div>
+          <div class="size-card"><figure><svg class="garment" viewBox="0 0 130 150" role="img" aria-label="नाइट सूट पायजामा"><path d="M36 18 L84 18 L90 140 L66 140 L60 58 L54 140 L30 140 Z" class="g"/><path d="M35.6 28 L84.4 28" class="d"/><path d="M104 18 V140" class="m"/><circle cx="104" cy="18" r="1.8" class="p"/><circle cx="104" cy="140" r="1.8" class="p"/><text x="104" y="79.0" class="t" transform="rotate(90 104 79.0)" dy="-4">लंबाई</text></svg><figcaption>नाइट सूट पायजामा</figcaption></figure><table class="size-table"><caption>नाइट सूट · पायजामा</caption><thead><tr><th scope="col">साइज़</th><th scope="col">लंबाई</th></tr></thead><tbody><tr><th scope="row">M</th><td>40″<small>102 cm</small></td></tr><tr><th scope="row">L</th><td>40″<small>102 cm</small></td></tr><tr><th scope="row">XL</th><td>40.5″<small>103 cm</small></td></tr><tr><th scope="row">XXL</th><td>41.5″<small>105 cm</small></td></tr></tbody></table></div>
+        </div>
+        <p class="size-how"><b>छाती</b> — छाती के आर-पार, बाँह के घेरे के ठीक नीचे।<br><b>लंबाई</b> — कंधे के ऊपर से (पायजामे में कमरबंद से) नीचे किनारे तक।</p>
+        <p class="size-note">ये कपड़े के नाप हैं, शरीर के नहीं। सही फिट के लिए इन्हें अपने किसी पसंदीदा नाइटवियर से मिलाएँ।</p>
+        <p class="guide-link"><a href="./size-chart-hi.html">पूरा साइज़ चार्ट →</a> · <a href="./Assets/zenia-size-chart.pdf">साइज़ चार्ट डाउनलोड करें (PDF)</a></p>
+      </section>
     </div>
 
     <section class="buy" id="where-to-buy"><div class="wrap">
@@ -411,7 +453,7 @@
           <p class="label">ख़रीदने की गाइड</p>
           <h2>सही नाइट सूट <em>कैसे चुनें</em></h2>
           <ol>
-            <li><h3>शर्ट का फिट देखें</h3><p>बटन बंद होने पर कंधों और छाती पर आराम की जगह होनी चाहिए। दो साइज़ के बीच हों तो एक बड़ा लें।</p></li>
+            <li><h3>शर्ट का फिट देखें</h3><p>बटन बंद होने पर कंधों और छाती पर आराम की जगह होनी चाहिए — ऊपर साइज़ चार्ट देखें। दो साइज़ के बीच हों तो एक बड़ा लें।</p></li>
             <li><h3>पायजामे की लंबाई देखें</h3><p>फुल-लेंथ पायजामा साल भर आरामदायक है; आराम के लिए ढीला पैर चुनें।</p></li>
             <li><h3>मौके के हिसाब से रंग</h3><p>रोज़ के लिए हल्के रंग और प्रिंट; उपहार और ट्रूसो के लिए मैरून जैसे गहरे रंग।</p></li>
             <li><h3>गर्म रातें?</h3><p>लिनन रेयॉन नाइट सूट चुनें, या कॉटन और रेयॉन <a href="./nighties-hi.html">नाइटीज़</a> या <a href="./coord-sets-hi.html">को-ऑर्ड सेट</a> भी देखें।</p></li>
@@ -424,7 +466,7 @@
           <dl>
             <div><dt>फैब्रिक</dt><dd>सैटिन, लिनन रेयॉन</dd></div>
             <div><dt>आम कीमत</dt><dd>₹1,199 से — ज़्यादातर डिज़ाइन लगभग ₹2,000 तक</dd></div>
-            <div><dt>साइज़</dt><dd>हर किसी के लिए साइज़</dd></div>
+            <div><dt>साइज़</dt><dd>M, L, XL, XXL — साइज़ चार्ट देखें</dd></div>
             <div><dt>किसके लिए बढ़िया</dt><dd>सुकून भरी नींद, घर पर छुट्टी के दिन, हनीमून और ट्रूसो, उपहार</dd></div>
             <div><dt>ब्रांड</dt><dd>Zenia® — सचिन क्रिएशन, मुंबई — 17+ साल</dd></div>
           </dl>
@@ -438,7 +480,7 @@
           <details open><summary>नाइट सूट क्या होता है?</summary><p>नाइट सूट मैचिंग पायजामा सेट है — आम तौर पर बटन वाली शर्ट और फुल-लेंथ पायजामा — जो सोने और घर पर आराम के लिए बना है।</p></details>
           <details><summary>क्या नाइट सूट गर्मी में आरामदायक है?</summary><p>हाँ। लिनन रेयॉन नाइट सूट ठंडे और हवादार हैं, और सैटिन त्वचा पर चिकना लगता है; Zenia का ढीला फिट हवा आने देता है। सबसे गर्म रातों के लिए कॉटन और रेयॉन नाइटीज़ और को-ऑर्ड सेट भी अच्छे विकल्प हैं।</p></details>
           <details><summary>क्या नाइट सूट अच्छा उपहार है?</summary><p>हाँ। सैटिन नाइट सूट दुल्हन, सालगिरह और जन्मदिन के लिए लोकप्रिय उपहार है। बड़ी संख्या में उपहार के लिए WhatsApp पर संदेश भेजें।</p></details>
-          <details><summary>सही साइज़ कैसे चुनें?</summary><p>कंधों और छाती पर जगह वाला ढीला फिट चुनें। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें। Zenia हर किसी के लिए साइज़ में आता है — अपनी दुकान पर या WhatsApp पर पूछें।</p></details>
+          <details><summary>सही साइज़ कैसे चुनें?</summary><p>Zenia नाइट सूट्स के साइज़: M, L, XL, XXL। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा नाइट सूट से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।</p></details>
           <details><summary>इसे कैसे धोएँ?</summary><p>हमेशा केयर लेबल देखें। आम तौर पर ठंडे पानी और हल्के डिटर्जेंट से धोएँ, ज़ोर से न निचोड़ें, और रंग चमकदार रखने के लिए छाँव में सुखाएँ।</p></details>
           <details><summary>मेरे पास Zenia नाइट सूट्स कहाँ मिलेंगी?</summary><p>Zenia पूरे भारत में 700+ महिलाओं के कपड़ों, एथनिक वियर और नाइटवियर की दुकानों पर मिलता है। नाम लेकर Zenia माँगें, या अपने शहर के साथ WhatsApp पर संदेश भेजें।</p></details>
           <details><summary>क्या आप दुकानों को थोक में नाइट सूट्स देते हैं?</summary><p>हाँ। भारत और विदेश के दुकानदार और डिस्ट्रीब्यूटर Zenia रख सकते हैं। थोक, कॉर्पोरेट उपहार, शादी के उपहार और एक्सपोर्ट की पूछताछ का भी स्वागत है।</p></details>

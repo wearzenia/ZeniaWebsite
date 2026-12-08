@@ -95,6 +95,47 @@ FABRICS = {
                     "hi": ("सिल्की डेनिम", "डेनिम जैसा कैज़ुअल लुक, रेशमी मुलायम एहसास के साथ।", "कैज़ुअल पूरे दिन और यात्रा के लिए")},
 }
 
+# ---------------------------------------------------------------------------
+# Size charts (garment measurements in inches, laid flat). cm are worked out.
+# Shown on the collection page and on size-chart.html; also makes the PDF.
+# ---------------------------------------------------------------------------
+SIZE_CHARTS = {
+    "nighties": [("nighty", [("L", 22, 56), ("XL", 25, 59.5), ("XXL", 28, 59.5)])],
+    "kaftans": [("kaftan", [("L", 48, 56), ("XL", 60, 56), ("XXL", 70, 56)])],
+    "night-suits": [("top", [("M", 38, 26), ("L", 40, 26.5), ("XL", 44, 28), ("XXL", 46, 29)]),
+                    ("pyjama", [("M", None, 40), ("L", None, 40), ("XL", None, 40.5), ("XXL", None, 41.5)])],
+}
+SIZE_WORDS = {
+    "en": {
+        "titles": {"nighty": "Nighties", "kaftan": "Kaftans", "top": "Night suit · top", "pyjama": "Night suit · pyjama"},
+        "drawing": {"nighty": "Nighty", "kaftan": "Kaftan", "top": "Night suit top", "pyjama": "Night suit pyjama"},
+        "size": "Size", "chest": "Chest", "length": "Length", "relaxed": "Relaxed fit", "flat": "Garment laid flat",
+        "label": "Size chart", "h2": ("Find your", "size"),
+        "intro": "Garment measurements, taken with the piece laid flat — in inches, with cm below each value.",
+        "how": [("Chest", "across the chest, just below the armholes."),
+                ("Length", "from the top of the shoulder (or the waistband, for pyjamas) down to the hem.")],
+        "how_kaftan": ("Kaftans", "the chest is measured edge to edge, across the full width."),
+        "note": "These are measurements of the garment, not the body. For the best fit, compare them with a nightwear piece you already own and love.",
+        "full": "Full size chart", "pdf": "Download the size chart (PDF)",
+        "fact": "Size chart on this page", "dl": "{sizes} — see the size chart",
+        "faq": ("How do I choose the right size?", "Zenia {short} come in {sizes}. Check the size chart on this page and compare the chest and length with a {one} you already own and love. If you're between sizes, pick the larger one for comfort, or ask at your store or on WhatsApp."),
+    },
+    "hi": {
+        "titles": {"nighty": "नाइटीज़", "kaftan": "काफ्तान", "top": "नाइट सूट · टॉप", "pyjama": "नाइट सूट · पायजामा"},
+        "drawing": {"nighty": "नाइटी", "kaftan": "काफ्तान", "top": "नाइट सूट टॉप", "pyjama": "नाइट सूट पायजामा"},
+        "size": "साइज़", "chest": "छाती", "length": "लंबाई", "relaxed": "ढीला फिट", "flat": "कपड़ा फैलाकर नापा गया",
+        "label": "साइज़ चार्ट", "h2": ("अपना सही", "साइज़ चुनें"),
+        "intro": "कपड़े का नाप, उसे समतल फैलाकर — इंच में, हर नाप के नीचे सेमी में।",
+        "how": [("छाती", "छाती के आर-पार, बाँह के घेरे के ठीक नीचे।"),
+                ("लंबाई", "कंधे के ऊपर से (पायजामे में कमरबंद से) नीचे किनारे तक।")],
+        "how_kaftan": ("काफ्तान", "छाती पूरी चौड़ाई में, एक किनारे से दूसरे किनारे तक नापी जाती है।"),
+        "note": "ये कपड़े के नाप हैं, शरीर के नहीं। सही फिट के लिए इन्हें अपने किसी पसंदीदा नाइटवियर से मिलाएँ।",
+        "full": "पूरा साइज़ चार्ट", "pdf": "साइज़ चार्ट डाउनलोड करें (PDF)",
+        "fact": "साइज़ चार्ट इसी पेज पर", "dl": "{sizes} — साइज़ चार्ट देखें",
+        "faq": ("सही साइज़ कैसे चुनें?", "Zenia {short} के साइज़: {sizes}। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा {one} से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।"),
+    },
+}
+
 FROM_799 = {"en": ("₹799", "most designs up to about ₹2,000"), "hi": ("₹799", "ज़्यादातर डिज़ाइन लगभग ₹2,000 तक")}
 
 # ---------------------------------------------------------------------------
@@ -127,7 +168,7 @@ COLLECTIONS = [
             "guide_h2": ("How to choose", "the right nighty"),
             "guide": [
                 ("Pick the fabric for your weather", "Cotton, rayon and linen rayon for summer; modal for all-year softness; alpine for cooler nights. See the fabric guide above."),
-                ("Choose a relaxed fit", "A good nighty skims the body without clinging. Check there's room across the shoulders and bust — if you're between sizes, go one size up."),
+                ("Choose a relaxed fit", "A good nighty skims the body without clinging. Check there's room across the shoulders and bust — see the size chart above, and if you're between sizes, go one size up."),
                 ("Decide the length", "Full-length nighties are the most versatile for home. For something shorter, try [[midi-dresses|midi dresses]] or [[short-kaftans|short kaftans]]."),
                 ("Think about sleeves & neckline", "Short sleeves keep you cool; front buttons make it easy to wear. Nursing? Choose a [[feeding-nighties|feeding nighty]] with easy feeding access."),
                 ("Match the moment", "Simple prints for every day; silky denim for a casual, easy look; satin and silk-feel [[fancy-nightwear|fancy nightwear]] for trousseau, honeymoon and gifting."),
@@ -154,7 +195,7 @@ COLLECTIONS = [
             "guide_h2": ("सही नाइटी", "कैसे चुनें"),
             "guide": [
                 ("मौसम के हिसाब से फैब्रिक चुनें", "गर्मी के लिए कॉटन, रेयॉन और लिनन रेयॉन; साल भर के आराम के लिए मोडल; ठंडी रातों के लिए अल्पाइन। ऊपर दी गई फैब्रिक गाइड देखें।"),
-                ("ढीला, आरामदायक फिट चुनें", "अच्छी नाइटी शरीर से चिपकती नहीं। कंधों और छाती पर जगह देखें — दो साइज़ के बीच हों तो एक साइज़ बड़ा लें।"),
+                ("ढीला, आरामदायक फिट चुनें", "अच्छी नाइटी शरीर से चिपकती नहीं। कंधों और छाती पर जगह देखें — ऊपर साइज़ चार्ट देखें, और दो साइज़ के बीच हों तो एक साइज़ बड़ा लें।"),
                 ("लंबाई तय करें", "घर के लिए फुल-लेंथ नाइटी सबसे बढ़िया है। छोटी लंबाई के लिए [[midi-dresses|मिडी ड्रेस]] या [[short-kaftans|शॉर्ट काफ्तान]] देखें।"),
                 ("बाँहें और गला देखें", "छोटी बाँहें ठंडक देती हैं; आगे के बटन पहनना आसान बनाते हैं। स्तनपान करा रही हैं? आसान फीडिंग वाली [[feeding-nighties|फीडिंग नाइटी]] चुनें।"),
                 ("मौके के हिसाब से चुनें", "रोज़ के लिए सादे प्रिंट; कैज़ुअल लुक के लिए सिल्की डेनिम; ट्रूसो, हनीमून और उपहार के लिए सैटिन और सिल्क जैसा [[fancy-nightwear|फैंसी नाइटवियर]]।"),
@@ -194,7 +235,7 @@ COLLECTIONS = [
                 ("Choose your length", "Full-length kaftans feel elegant and cover you fully. For a breezier, shorter cut, see our [[short-kaftans|short kaftans]]."),
                 ("Pick the fabric for the moment", "Cotton, rayon and linen rayon for summer and everyday wear; modal for all-year softness; satin and rayon satin for a softer sheen at get-togethers and festivals."),
                 ("Look at the waist", "A drawstring or tie waist gives the kaftan shape when you want it, and comes undone for pure comfort."),
-                ("Go free-size and relaxed", "Kaftans are cut loose, so they suit a wide range of body types. Ask at the store or on WhatsApp for the right size."),
+                ("Pick a relaxed size", "Kaftans are cut wide and loose, so they suit a wide range of body types. They come in L, XL and XXL — see the size chart above, or ask at the store or on WhatsApp."),
             ],
             "great_for": "Lounging at home, hosting guests, travel and holidays, relaxed outings, gifting",
             "faq": [
@@ -220,7 +261,7 @@ COLLECTIONS = [
                 ("लंबाई चुनें", "फुल-लेंथ काफ्तान सुंदर लगता है और पूरा ढकता है। छोटे और हवादार कट के लिए हमारे [[short-kaftans|शॉर्ट काफ्तान]] देखें।"),
                 ("मौके के हिसाब से फैब्रिक चुनें", "रोज़ और गर्मी के लिए कॉटन, रेयॉन और लिनन रेयॉन; साल भर की नरमी के लिए मोडल; मिलने-जुलने और त्योहारों के लिए हल्की चमक वाला सैटिन और रेयॉन सैटिन।"),
                 ("कमर देखें", "डोरी या टाई वाली कमर से काफ्तान को शेप मिलती है, और खोल दें तो पूरा आराम।"),
-                ("ढीला, फ्री-साइज़ फिट", "काफ्तान ढीले कटे होते हैं, इसलिए कई तरह के शरीर पर अच्छे लगते हैं। सही साइज़ के लिए दुकान पर या WhatsApp पर पूछें।"),
+                ("ढीला साइज़ चुनें", "काफ्तान चौड़े और ढीले कटे होते हैं, इसलिए कई तरह के शरीर पर अच्छे लगते हैं। साइज़ L, XL और XXL — ऊपर साइज़ चार्ट देखें, या दुकान पर या WhatsApp पर पूछें।"),
             ],
             "great_for": "घर पर आराम, मेहमानों की मेज़बानी, यात्रा और छुट्टियाँ, घूमना-फिरना, उपहार",
             "faq": [
@@ -382,7 +423,7 @@ COLLECTIONS = [
             "fabric_intro": "Satin is smooth with a gentle sheen that glides over the skin; linen rayon is cool and airy for warm nights. Both keep the shirt and pyjamas from ever feeling rough or tight.",
             "guide_h2": ("How to choose", "the right night suit"),
             "guide": [
-                ("Check the shirt fit", "There should be easy room across the shoulders and bust when buttoned. If between sizes, go one size up."),
+                ("Check the shirt fit", "There should be easy room across the shoulders and bust when buttoned — see the size chart above. If between sizes, go one size up."),
                 ("Look at the pyjama length", "Full-length pyjamas are cosy all year; pick a relaxed leg for comfort."),
                 ("Choose colour for the occasion", "Pastels and prints for every day; rich colours like maroon for gifting and the trousseau."),
                 ("Hot nights?", "Pick a linen rayon night suit, or also consider cotton and rayon [[nighties|nighties]] or [[coord-sets|co-ord sets]]."),
@@ -408,7 +449,7 @@ COLLECTIONS = [
             "fabric_intro": "सैटिन चिकना और हल्की चमक वाला है, त्वचा पर फिसलता है; लिनन रेयॉन गर्म रातों के लिए ठंडा और हवादार है। दोनों में शर्ट और पायजामा कभी खुरदरे या तंग नहीं लगते।",
             "guide_h2": ("सही नाइट सूट", "कैसे चुनें"),
             "guide": [
-                ("शर्ट का फिट देखें", "बटन बंद होने पर कंधों और छाती पर आराम की जगह होनी चाहिए। दो साइज़ के बीच हों तो एक बड़ा लें।"),
+                ("शर्ट का फिट देखें", "बटन बंद होने पर कंधों और छाती पर आराम की जगह होनी चाहिए — ऊपर साइज़ चार्ट देखें। दो साइज़ के बीच हों तो एक बड़ा लें।"),
                 ("पायजामे की लंबाई देखें", "फुल-लेंथ पायजामा साल भर आरामदायक है; आराम के लिए ढीला पैर चुनें।"),
                 ("मौके के हिसाब से रंग", "रोज़ के लिए हल्के रंग और प्रिंट; उपहार और ट्रूसो के लिए मैरून जैसे गहरे रंग।"),
                 ("गर्म रातें?", "लिनन रेयॉन नाइट सूट चुनें, या कॉटन और रेयॉन [[nighties|नाइटीज़]] या [[coord-sets|को-ऑर्ड सेट]] भी देखें।"),

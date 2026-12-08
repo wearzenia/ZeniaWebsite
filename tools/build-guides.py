@@ -20,7 +20,7 @@ _spec = importlib.util.spec_from_file_location("bc", os.path.join(HERE, "build-c
 bc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bc)
 
-from guides_data import GUIDES, INDEX, UPDATED, WHOLESALE, WORDS  # noqa: E402
+from guides_data import GUIDES, INDEX, SIZE_PAGE, UPDATED, WHOLESALE, WORDS  # noqa: E402
 
 ROOT, SITE, WA, UI, BY_SLUG, e = bc.ROOT, bc.SITE, bc.WA, bc.UI, bc.BY_SLUG, bc.e
 BY_GUIDE = {g["slug"]: g for g in GUIDES}
@@ -86,6 +86,8 @@ def link_target(key, lang):
         return "./" + url(key[2:], lang)
     if key == "contact":
         return "./" + UI[lang]["contact"] + "#contactForm"
+    if key == "size-chart":
+        return "./" + url(SIZE_PAGE["slug"], lang)
     if key == "wholesale":
         return "./" + url(WHOLESALE["slug"], lang)
     if key not in BY_SLUG:
@@ -212,7 +214,7 @@ def page(page, lang, title_parts, label, lead, meta, hero_ctas, main, crumbs):
 {main}
   </main>
 
-  <footer><p>{e(u['footer'].format(year=bc.YEAR))} · <a href="./{url('guides', lang)}">{e(w['all_guides'])}</a> · <a href="./{url(WHOLESALE['slug'], lang)}">{e(w['retailers'])}</a> · <a href="./about-zenia.html">{e(u['about_link'])}</a> · <a href="./privacy.html">{e(u['privacy'])}</a></p></footer>
+  <footer><p>{e(u['footer'].format(year=bc.YEAR))} · <a href="./{url('guides', lang)}">{e(w['all_guides'])}</a> · <a href="./{url(SIZE_PAGE['slug'], lang)}">{e(SIZE_PAGE[lang]['label'])}</a> · <a href="./{url(WHOLESALE['slug'], lang)}">{e(w['retailers'])}</a> · <a href="./about-zenia.html">{e(u['about_link'])}</a> · <a href="./privacy.html">{e(u['privacy'])}</a></p></footer>
 </body>
 
 </html>
@@ -361,20 +363,82 @@ def build_index(lang):
     return out.replace("{HEAD}", head(g, t, lang, graph))
 
 
+def build_sizes(lang):
+    g, t, u, w = SIZE_PAGE, SIZE_PAGE[lang], UI[lang], WORDS[lang]
+    sw = bc.SIZE_WORDS[lang]
+    page_url = SITE + url(g["slug"], lang)
+    crumbs = [(u["crumb_home"], "./" + (u["home"] if u["home"] != "./" else "")), (t["card"], "")]
+    graph = [
+        {"@type": "WebPage", "@id": page_url, "url": page_url, "name": t["title"].rsplit(" | ", 1)[0],
+         "description": t["desc"], "inLanguage": u["hreflang"], "primaryImageOfPage": SITE + g["image"],
+         "isPartOf": {"@type": "WebSite", "name": "Zenia", "url": SITE},
+         "publisher": {"@type": "Organization", "name": "Zenia", "legalName": "Sachin Creation", "url": SITE}},
+        crumbs_ld([(u["crumb_home"], u["home_abs"]), (t["card"], page_url)]),
+        faq_ld(t["faq"]),
+    ]
+    charts = [x for slug in bc.SIZE_CHARTS for x in bc.SIZE_CHARTS[slug]]
+    ctas = f"""<div class="ctas">
+          <a class="btn btn-wa" style="background:var(--red)" href="./Assets/zenia-size-chart.pdf">{e(sw['pdf'])}</a>
+          {wa_btn(t['wa_text'], t['wa_btn'])}
+        </div>"""
+    main = f"""
+    <div class="wrap">
+      <section class="block" id="size-chart">
+        <p class="label">{e(sw['label'])}</p>
+        <h2>{e(t['tables_h2'])}</h2>
+        <p>{e(sw['intro'])}</p>
+        <div class="sizes">
+          {bc.size_cards(charts, lang)}
+        </div>
+      </section>
+
+      <section class="block">
+        <p class="label">{e(sw['flat'])}</p>
+        <h2>{e(t['how_h2'])}</h2>
+        {bc.size_how(lang)}
+      </section>
+
+      <section class="block more">
+        <p class="label">{e(u['label_more'])}</p>
+        <h2>{e(t['shop_h2'])}</h2>
+        <div class="grid rel" style="--n:{len(bc.SIZE_CHARTS)}">
+          {related_cards(list(bc.SIZE_CHARTS), lang)}
+        </div>
+      </section>
+
+      <section class="block faq">
+        <div><p class="label">{e(u['label_faq'])}</p><h2>{e(w['faq_h2'])}</h2></div>
+        <div>
+          {faq_html(t['faq'], lang)}
+        </div>
+      </section>
+    </div>
+
+    <section class="buy"><div class="wrap">
+      <p class="label gold">{e(u['label_top'])}</p>
+      <h2>{e(w['where_h2'])}</h2>
+      <p class="intro">{w['where_p']}</p>
+      {wa_btn(w['where_wa'], w['where_btn'])}
+    </div></section>"""
+    out = page(g, lang, t["h1"], t["label"], t["lead"], "", ctas, main, crumbs)
+    return out.replace("{HEAD}", head(g, t, lang, graph))
+
+
 def all_pages():
     for lang in ("en", "hi"):
         yield url("guides", lang), build_index(lang)
         for g in GUIDES:
             yield url(g["slug"], lang), build_guide(g, lang)
         yield url(WHOLESALE["slug"], lang), build_wholesale(lang)
+        yield url(SIZE_PAGE["slug"], lang), build_sizes(lang)
 
 
 def add_to_sitemap():
     path = os.path.join(ROOT, "sitemap.xml")
     s = open(path, encoding="utf-8").read()
-    s = re.sub(r"  <url>\n    <loc>[^<]*(guides|wholesale-nightwear|" + "|".join(g["slug"] for g in GUIDES) + r")[^<]*</loc>.*?</url>\n", "", s, flags=re.S)
+    s = re.sub(r"  <url>\n    <loc>[^<]*(guides|wholesale-nightwear|size-chart|" + "|".join(g["slug"] for g in GUIDES) + r")[^<]*</loc>.*?</url>\n", "", s, flags=re.S)
     entries = []
-    for slug, pr in [("guides", ("0.6", "0.5")), (WHOLESALE["slug"], ("0.7", "0.6"))] + [(g["slug"], ("0.6", "0.5")) for g in GUIDES]:
+    for slug, pr in [("guides", ("0.6", "0.5")), (WHOLESALE["slug"], ("0.7", "0.6")), (SIZE_PAGE["slug"], ("0.6", "0.5"))] + [(g["slug"], ("0.6", "0.5")) for g in GUIDES]:
         for lang, p in zip(("en", "hi"), pr):
             entries.append(f"""  <url>
     <loc>{SITE}{url(slug, lang)}</loc>

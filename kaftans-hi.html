@@ -118,7 +118,7 @@
      "name": "सही साइज़ कैसे चुनें?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "कंधों और छाती पर जगह वाला ढीला फिट चुनें। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें। Zenia हर किसी के लिए साइज़ में आता है — अपनी दुकान पर या WhatsApp पर पूछें।"
+      "text": "Zenia काफ्तान के साइज़: L, XL, XXL। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा काफ्तान से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।"
      }
     },
     {
@@ -277,6 +277,29 @@
     .gallery figcaption { line-height:1.4; }
     .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
+    /* Size charts */
+    .sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; margin-top:24px; }
+    .size-card { background:#fff; border:1px solid var(--border); display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; padding:20px; }
+    .size-card figure { text-align:center; }
+    .size-card figcaption { font-family:'Cormorant Garamond','Hind',serif; font-size:17px; color:var(--char); margin-top:4px; }
+    .garment { width:100%; height:auto; display:block; }
+    .garment .g { fill:var(--blush); stroke:var(--char); stroke-width:1.3; stroke-linejoin:round; }
+    .garment .d { fill:none; stroke:var(--char); stroke-width:.9; opacity:.55; }
+    .garment .b { fill:var(--char); }
+    .garment .m { stroke:var(--red); stroke-width:1.2; }
+    .garment .p { fill:var(--red); }
+    .garment .t { fill:var(--red); font:500 7.5px 'DM Sans','Hind',sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--blush); stroke-width:2.4; }
+    table.size-table { width:100%; min-width:0; border-collapse:collapse; background:#fff; font-size:15px; }
+    .size-table caption { text-align:left; font-family:'Cormorant Garamond','Hind',serif; font-size:24px; color:var(--char); padding-bottom:8px; }
+    .size-table thead th { background:var(--char); color:#fff; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; padding:9px 10px; text-align:center; }
+    .size-table thead th:first-child { text-align:left; }
+    .size-table td, .size-table tbody th { padding:9px 10px; border-bottom:1px solid var(--border); text-align:center; color:var(--char); font-weight:500; vertical-align:middle; }
+    .size-table tbody th { text-align:left; color:var(--red); font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:400; background:none; letter-spacing:0; text-transform:none; }
+    .size-table tbody tr:nth-child(even) { background:var(--blush); }
+    .size-table small { display:block; font-size:11px; color:var(--stone); font-weight:400; }
+    .size-how { margin-top:20px; font-size:15px; line-height:1.8; }
+    .size-how b, .size-note b { color:var(--char); font-weight:500; }
+    .size-note { margin-top:10px; font-size:14px; border:1px solid var(--border); background:#fff; padding:12px 16px; }
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
     footer a { color:rgba(255,255,255,.75); text-decoration:none; }
@@ -303,6 +326,12 @@
       .buy { margin-top:56px; padding:52px 0; }
     }
     @media (max-width:600px) {
+      .sizes { grid-template-columns:1fr; }
+      .size-card { grid-template-columns:1fr; gap:10px; padding:16px 12px; }
+      .size-card figure { display:flex; align-items:center; justify-content:center; gap:12px; }
+      .size-card .garment { width:110px; }
+      .size-card figcaption { font-size:20px; margin:0; }
+      .size-table td, .size-table tbody th, .size-table thead th { padding-left:6px; padding-right:6px; }
       header nav a.hide-sm { display:none; }
       header nav a { margin-left:12px; }
       .btn { flex:1 1 100%; }
@@ -343,7 +372,7 @@
     <div class="facts">
       <div><b>₹1,299+</b><span>आम MRP, ज़्यादातर डिज़ाइन लगभग ₹2,000 तक</span></div>
       <div><b>6 फैब्रिक</b><span>रेयॉन … रेयॉन सैटिन</span></div>
-      <div><b>सभी साइज़</b><span>हर किसी के लिए साइज़</span></div>
+      <div><b>L–XXL</b><span>साइज़ चार्ट इसी पेज पर</span></div>
       <div><b>700+ दुकानें</b><span>पूरे भारत में</span></div>
     </div>
 
@@ -398,6 +427,18 @@
           <div><h3>रेयॉन सैटिन</h3><p>सैटिन की चमक और रेयॉन की नरमी, दोनों साथ।</p><b>त्योहार की शामों के लिए</b></div>
         </div>
       </section>
+
+      <section class="block" id="size-chart">
+        <p class="label">साइज़ चार्ट</p>
+        <h2>अपना सही <em>साइज़ चुनें</em></h2>
+        <p>कपड़े का नाप, उसे समतल फैलाकर — इंच में, हर नाप के नीचे सेमी में।</p>
+        <div class="sizes">
+          <div class="size-card"><figure><svg class="garment" viewBox="0 0 130 150" role="img" aria-label="काफ्तान"><path d="M48 14 L58 30 L68 14 L110 22 Q113 80 112 140 L4 140 Q3 80 6 22 Z" class="g"/><path d="M30 62 Q31 100 30 140 M86 62 Q85 100 86 140" class="d" stroke-dasharray="3 2.5"/><path d="M6.5 50 H109.5" class="m"/><circle cx="6.5" cy="50" r="1.8" class="p"/><circle cx="109.5" cy="50" r="1.8" class="p"/><text x="58.0" y="46" class="t">छाती</text><path d="M122 14 V140" class="m"/><circle cx="122" cy="14" r="1.8" class="p"/><circle cx="122" cy="140" r="1.8" class="p"/><text x="122" y="77.0" class="t" transform="rotate(90 122 77.0)" dy="-4">लंबाई</text></svg><figcaption>काफ्तान</figcaption></figure><table class="size-table"><caption>काफ्तान</caption><thead><tr><th scope="col">साइज़</th><th scope="col">छाती</th><th scope="col">लंबाई</th></tr></thead><tbody><tr><th scope="row">L</th><td>48″<small>122 cm</small></td><td>56″<small>142 cm</small></td></tr><tr><th scope="row">XL</th><td>60″<small>152 cm</small></td><td>56″<small>142 cm</small></td></tr><tr><th scope="row">XXL</th><td>70″<small>178 cm</small></td><td>56″<small>142 cm</small></td></tr></tbody></table></div>
+        </div>
+        <p class="size-how"><b>छाती</b> — छाती के आर-पार, बाँह के घेरे के ठीक नीचे।<br><b>लंबाई</b> — कंधे के ऊपर से (पायजामे में कमरबंद से) नीचे किनारे तक।<br><b>काफ्तान</b> — छाती पूरी चौड़ाई में, एक किनारे से दूसरे किनारे तक नापी जाती है।</p>
+        <p class="size-note">ये कपड़े के नाप हैं, शरीर के नहीं। सही फिट के लिए इन्हें अपने किसी पसंदीदा नाइटवियर से मिलाएँ।</p>
+        <p class="guide-link"><a href="./size-chart-hi.html">पूरा साइज़ चार्ट →</a> · <a href="./Assets/zenia-size-chart.pdf">साइज़ चार्ट डाउनलोड करें (PDF)</a></p>
+      </section>
     </div>
 
     <section class="buy" id="where-to-buy"><div class="wrap">
@@ -420,7 +461,7 @@
             <li><h3>लंबाई चुनें</h3><p>फुल-लेंथ काफ्तान सुंदर लगता है और पूरा ढकता है। छोटे और हवादार कट के लिए हमारे <a href="./short-kaftans-hi.html">शॉर्ट काफ्तान</a> देखें।</p></li>
             <li><h3>मौके के हिसाब से फैब्रिक चुनें</h3><p>रोज़ और गर्मी के लिए कॉटन, रेयॉन और लिनन रेयॉन; साल भर की नरमी के लिए मोडल; मिलने-जुलने और त्योहारों के लिए हल्की चमक वाला सैटिन और रेयॉन सैटिन।</p></li>
             <li><h3>कमर देखें</h3><p>डोरी या टाई वाली कमर से काफ्तान को शेप मिलती है, और खोल दें तो पूरा आराम।</p></li>
-            <li><h3>ढीला, फ्री-साइज़ फिट</h3><p>काफ्तान ढीले कटे होते हैं, इसलिए कई तरह के शरीर पर अच्छे लगते हैं। सही साइज़ के लिए दुकान पर या WhatsApp पर पूछें।</p></li>
+            <li><h3>ढीला साइज़ चुनें</h3><p>काफ्तान चौड़े और ढीले कटे होते हैं, इसलिए कई तरह के शरीर पर अच्छे लगते हैं। साइज़ L, XL और XXL — ऊपर साइज़ चार्ट देखें, या दुकान पर या WhatsApp पर पूछें।</p></li>
           </ol>
           
         </div>
@@ -430,7 +471,7 @@
           <dl>
             <div><dt>फैब्रिक</dt><dd>रेयॉन, कॉटन, लिनन रेयॉन, मोडल, सैटिन, रेयॉन सैटिन</dd></div>
             <div><dt>आम कीमत</dt><dd>₹1,299 से — ज़्यादातर डिज़ाइन लगभग ₹2,000 तक</dd></div>
-            <div><dt>साइज़</dt><dd>हर किसी के लिए साइज़</dd></div>
+            <div><dt>साइज़</dt><dd>L, XL, XXL — साइज़ चार्ट देखें</dd></div>
             <div><dt>किसके लिए बढ़िया</dt><dd>घर पर आराम, मेहमानों की मेज़बानी, यात्रा और छुट्टियाँ, घूमना-फिरना, उपहार</dd></div>
             <div><dt>ब्रांड</dt><dd>Zenia® — सचिन क्रिएशन, मुंबई — 17+ साल</dd></div>
           </dl>
@@ -444,7 +485,7 @@
           <details open><summary>काफ्तान ड्रेस क्या होती है?</summary><p>काफ्तान चौड़ी बाँहों वाली ढीली, बहती, चोगे जैसी ड्रेस है। घर पर लाउंजवियर के रूप में आरामदायक है, और यात्रा, मिलने-जुलने और समुद्र किनारे के लिए भी स्टाइलिश।</p></details>
           <details><summary>क्या काफ्तान घर के बाहर पहन सकते हैं?</summary><p>हाँ। कई महिलाएँ Zenia काफ्तान घर के साथ-साथ यात्रा, रिश्तेदारों से मिलने और घूमने के लिए भी पहनती हैं।</p></details>
           <details><summary>क्या काफ्तान गर्मी में आरामदायक है?</summary><p>हाँ। ढीले कट से हवा आती-जाती है, और कॉटन, रेयॉन और लिनन रेयॉन के काफ्तान हल्के और हवादार हैं — गर्मी के लिए बढ़िया।</p></details>
-          <details><summary>सही साइज़ कैसे चुनें?</summary><p>कंधों और छाती पर जगह वाला ढीला फिट चुनें। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें। Zenia हर किसी के लिए साइज़ में आता है — अपनी दुकान पर या WhatsApp पर पूछें।</p></details>
+          <details><summary>सही साइज़ कैसे चुनें?</summary><p>Zenia काफ्तान के साइज़: L, XL, XXL। इस पेज पर साइज़ चार्ट देखें और छाती व लंबाई को अपनी किसी पसंदीदा काफ्तान से मिलाएँ। दो साइज़ के बीच हों तो आराम के लिए बड़ा लें, या दुकान पर या WhatsApp पर पूछें।</p></details>
           <details><summary>इसे कैसे धोएँ?</summary><p>हमेशा केयर लेबल देखें। आम तौर पर ठंडे पानी और हल्के डिटर्जेंट से धोएँ, ज़ोर से न निचोड़ें, और रंग चमकदार रखने के लिए छाँव में सुखाएँ।</p></details>
           <details><summary>मेरे पास Zenia काफ्तान कहाँ मिलेंगी?</summary><p>Zenia पूरे भारत में 700+ महिलाओं के कपड़ों, एथनिक वियर और नाइटवियर की दुकानों पर मिलता है। नाम लेकर Zenia माँगें, या अपने शहर के साथ WhatsApp पर संदेश भेजें।</p></details>
           <details><summary>क्या आप दुकानों को थोक में काफ्तान देते हैं?</summary><p>हाँ। भारत और विदेश के दुकानदार और डिस्ट्रीब्यूटर Zenia रख सकते हैं। थोक, कॉर्पोरेट उपहार, शादी के उपहार और एक्सपोर्ट की पूछताछ का भी स्वागत है।</p></details>

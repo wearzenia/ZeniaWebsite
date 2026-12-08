@@ -117,7 +117,7 @@
      "name": "How do I choose the right size?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Choose a relaxed fit with room across the shoulders and bust. If you're between sizes, pick the larger one for comfort. Zenia comes in an inclusive size range — ask at your store or on WhatsApp."
+      "text": "Zenia night suits come in M, L, XL, XXL. Check the size chart on this page and compare the chest and length with a night suit you already own and love. If you're between sizes, pick the larger one for comfort, or ask at your store or on WhatsApp."
      }
     },
     {
@@ -276,6 +276,29 @@
     .gallery figcaption { line-height:1.4; }
     .swipe-hint { display:none; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); margin-top:10px; }
 
+    /* Size charts */
+    .sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; margin-top:24px; }
+    .size-card { background:#fff; border:1px solid var(--border); display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; padding:20px; }
+    .size-card figure { text-align:center; }
+    .size-card figcaption { font-family:'Cormorant Garamond','Hind',serif; font-size:17px; color:var(--char); margin-top:4px; }
+    .garment { width:100%; height:auto; display:block; }
+    .garment .g { fill:var(--blush); stroke:var(--char); stroke-width:1.3; stroke-linejoin:round; }
+    .garment .d { fill:none; stroke:var(--char); stroke-width:.9; opacity:.55; }
+    .garment .b { fill:var(--char); }
+    .garment .m { stroke:var(--red); stroke-width:1.2; }
+    .garment .p { fill:var(--red); }
+    .garment .t { fill:var(--red); font:500 7.5px 'DM Sans','Hind',sans-serif; text-anchor:middle; paint-order:stroke; stroke:var(--blush); stroke-width:2.4; }
+    table.size-table { width:100%; min-width:0; border-collapse:collapse; background:#fff; font-size:15px; }
+    .size-table caption { text-align:left; font-family:'Cormorant Garamond','Hind',serif; font-size:24px; color:var(--char); padding-bottom:8px; }
+    .size-table thead th { background:var(--char); color:#fff; font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:500; padding:9px 10px; text-align:center; }
+    .size-table thead th:first-child { text-align:left; }
+    .size-table td, .size-table tbody th { padding:9px 10px; border-bottom:1px solid var(--border); text-align:center; color:var(--char); font-weight:500; vertical-align:middle; }
+    .size-table tbody th { text-align:left; color:var(--red); font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:400; background:none; letter-spacing:0; text-transform:none; }
+    .size-table tbody tr:nth-child(even) { background:var(--blush); }
+    .size-table small { display:block; font-size:11px; color:var(--stone); font-weight:400; }
+    .size-how { margin-top:20px; font-size:15px; line-height:1.8; }
+    .size-how b, .size-note b { color:var(--char); font-weight:500; }
+    .size-note { margin-top:10px; font-size:14px; border:1px solid var(--border); background:#fff; padding:12px 16px; }
     footer { background:var(--char); color:rgba(255,255,255,.5); text-align:center; font-size:13px; padding:28px 20px 100px; margin-top:80px; }
     footer p { color:inherit; }
     footer a { color:rgba(255,255,255,.75); text-decoration:none; }
@@ -302,6 +325,12 @@
       .buy { margin-top:56px; padding:52px 0; }
     }
     @media (max-width:600px) {
+      .sizes { grid-template-columns:1fr; }
+      .size-card { grid-template-columns:1fr; gap:10px; padding:16px 12px; }
+      .size-card figure { display:flex; align-items:center; justify-content:center; gap:12px; }
+      .size-card .garment { width:110px; }
+      .size-card figcaption { font-size:20px; margin:0; }
+      .size-table td, .size-table tbody th, .size-table thead th { padding-left:6px; padding-right:6px; }
       header nav a.hide-sm { display:none; }
       header nav a { margin-left:12px; }
       .btn { flex:1 1 100%; }
@@ -342,7 +371,7 @@
     <div class="facts">
       <div><b>₹1,199+</b><span>Typical MRP, most designs up to about ₹2,000</span></div>
       <div><b>Satin &amp; Linen rayon</b><span>Soft, breathable fabric</span></div>
-      <div><b>All sizes</b><span>Inclusive size range</span></div>
+      <div><b>M–XXL</b><span>Size chart on this page</span></div>
       <div><b>700+ stores</b><span>Across India</span></div>
     </div>
 
@@ -392,6 +421,19 @@
           <div><h3>Linen rayon</h3><p>Cool, with a light and airy texture.</p><b>Best for the hottest days</b></div>
         </div>
       </section>
+
+      <section class="block" id="size-chart">
+        <p class="label">Size chart</p>
+        <h2>Find your <em>size</em></h2>
+        <p>Garment measurements, taken with the piece laid flat — in inches, with cm below each value.</p>
+        <div class="sizes">
+          <div class="size-card"><figure><svg class="garment" viewBox="0 0 130 150" role="img" aria-label="Night suit top"><path d="M45 18 L54 15 Q60 22 66 15 L75 18 L100 30 L94 52 L84 48 L84 122 L36 122 L36 48 L26 52 L20 30 Z" class="g"/><path d="M54 15 L58 26 L60 22 M66 15 L62 26 L60 22 M60 24 L60 122" class="d"/><circle cx="60" cy="40" r="1.6" class="b"/><circle cx="60" cy="60" r="1.6" class="b"/><circle cx="60" cy="80" r="1.6" class="b"/><circle cx="60" cy="100" r="1.6" class="b"/><path d="M36 52 H84" class="m"/><circle cx="36" cy="52" r="1.8" class="p"/><circle cx="84" cy="52" r="1.8" class="p"/><text x="60.0" y="48" class="t">Chest</text><path d="M112 15 V122" class="m"/><circle cx="112" cy="15" r="1.8" class="p"/><circle cx="112" cy="122" r="1.8" class="p"/><text x="112" y="68.5" class="t" transform="rotate(90 112 68.5)" dy="-4">Length</text></svg><figcaption>Night suit top</figcaption></figure><table class="size-table"><caption>Night suit · top</caption><thead><tr><th scope="col">Size</th><th scope="col">Chest</th><th scope="col">Length</th></tr></thead><tbody><tr><th scope="row">M</th><td>38″<small>97 cm</small></td><td>26″<small>66 cm</small></td></tr><tr><th scope="row">L</th><td>40″<small>102 cm</small></td><td>26.5″<small>67 cm</small></td></tr><tr><th scope="row">XL</th><td>44″<small>112 cm</small></td><td>28″<small>71 cm</small></td></tr><tr><th scope="row">XXL</th><td>46″<small>117 cm</small></td><td>29″<small>74 cm</small></td></tr></tbody></table></div>
+          <div class="size-card"><figure><svg class="garment" viewBox="0 0 130 150" role="img" aria-label="Night suit pyjama"><path d="M36 18 L84 18 L90 140 L66 140 L60 58 L54 140 L30 140 Z" class="g"/><path d="M35.6 28 L84.4 28" class="d"/><path d="M104 18 V140" class="m"/><circle cx="104" cy="18" r="1.8" class="p"/><circle cx="104" cy="140" r="1.8" class="p"/><text x="104" y="79.0" class="t" transform="rotate(90 104 79.0)" dy="-4">Length</text></svg><figcaption>Night suit pyjama</figcaption></figure><table class="size-table"><caption>Night suit · pyjama</caption><thead><tr><th scope="col">Size</th><th scope="col">Length</th></tr></thead><tbody><tr><th scope="row">M</th><td>40″<small>102 cm</small></td></tr><tr><th scope="row">L</th><td>40″<small>102 cm</small></td></tr><tr><th scope="row">XL</th><td>40.5″<small>103 cm</small></td></tr><tr><th scope="row">XXL</th><td>41.5″<small>105 cm</small></td></tr></tbody></table></div>
+        </div>
+        <p class="size-how"><b>Chest</b> — across the chest, just below the armholes.<br><b>Length</b> — from the top of the shoulder (or the waistband, for pyjamas) down to the hem.</p>
+        <p class="size-note">These are measurements of the garment, not the body. For the best fit, compare them with a nightwear piece you already own and love.</p>
+        <p class="guide-link"><a href="./size-chart.html">Full size chart →</a> · <a href="./Assets/zenia-size-chart.pdf">Download the size chart (PDF)</a></p>
+      </section>
     </div>
 
     <section class="buy" id="where-to-buy"><div class="wrap">
@@ -411,7 +453,7 @@
           <p class="label">Buying guide</p>
           <h2>How to choose <em>the right night suit</em></h2>
           <ol>
-            <li><h3>Check the shirt fit</h3><p>There should be easy room across the shoulders and bust when buttoned. If between sizes, go one size up.</p></li>
+            <li><h3>Check the shirt fit</h3><p>There should be easy room across the shoulders and bust when buttoned — see the size chart above. If between sizes, go one size up.</p></li>
             <li><h3>Look at the pyjama length</h3><p>Full-length pyjamas are cosy all year; pick a relaxed leg for comfort.</p></li>
             <li><h3>Choose colour for the occasion</h3><p>Pastels and prints for every day; rich colours like maroon for gifting and the trousseau.</p></li>
             <li><h3>Hot nights?</h3><p>Pick a linen rayon night suit, or also consider cotton and rayon <a href="./nighties.html">nighties</a> or <a href="./coord-sets.html">co-ord sets</a>.</p></li>
@@ -424,7 +466,7 @@
           <dl>
             <div><dt>Fabrics</dt><dd>Satin, Linen rayon</dd></div>
             <div><dt>Typical price</dt><dd>From ₹1,199 — most designs up to about ₹2,000</dd></div>
-            <div><dt>Sizes</dt><dd>Inclusive size range</dd></div>
+            <div><dt>Sizes</dt><dd>M, L, XL, XXL — see the size chart</dd></div>
             <div><dt>Great for</dt><dd>Restful sleep, weekends at home, honeymoon and trousseau, gifting</dd></div>
             <div><dt>Brand</dt><dd>Zenia® by Sachin Creation, Mumbai — 17+ years</dd></div>
           </dl>
@@ -438,7 +480,7 @@
           <details open><summary>What is a night suit?</summary><p>A night suit is a matching pyjama set — usually a button-down shirt and full-length pyjamas — designed for sleeping and relaxing at home.</p></details>
           <details><summary>Are night suits comfortable in summer?</summary><p>Yes. Linen rayon night suits are cool and airy, and satin feels smooth on the skin; the relaxed Zenia fit lets air move. Cotton and rayon nighties and co-ord sets are also good choices for the hottest nights.</p></details>
           <details><summary>Are night suits a good gift?</summary><p>Yes. A satin night suit is a popular gift for brides, anniversaries and birthdays. For gifting in bulk, message us on WhatsApp.</p></details>
-          <details><summary>How do I choose the right size?</summary><p>Choose a relaxed fit with room across the shoulders and bust. If you&#x27;re between sizes, pick the larger one for comfort. Zenia comes in an inclusive size range — ask at your store or on WhatsApp.</p></details>
+          <details><summary>How do I choose the right size?</summary><p>Zenia night suits come in M, L, XL, XXL. Check the size chart on this page and compare the chest and length with a night suit you already own and love. If you&#x27;re between sizes, pick the larger one for comfort, or ask at your store or on WhatsApp.</p></details>
           <details><summary>How should I wash it?</summary><p>Always follow the care label. As a general guide, wash in cold water with a mild detergent, avoid wringing hard, and dry in the shade to keep colours bright.</p></details>
           <details><summary>Where can I buy Zenia night suits near me?</summary><p>Zenia is sold at 700+ women&#x27;s clothing, ethnic wear and nightwear stores across India. Ask for Zenia by name, or message us on WhatsApp with your city.</p></details>
           <details><summary>Do you supply night suits wholesale to shops?</summary><p>Yes. Retailers and distributors in India and abroad can stock Zenia. Bulk, corporate gifting, wedding gifting and export enquiries are also welcome.</p></details>
